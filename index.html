@@ -587,6 +587,119 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .order-line .name{overflow:hidden;text-overflow:ellipsis}
   .order-line .name small{overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ---------- imperial menu book: page-by-page emergence ---------- */
+:root{--sticky-offset:calc(var(--head-h) + 72px)}
+body.searching .menu-intro{display:none}
+.menu-intro{margin-bottom:4px}
+.menu-intro .menu-hint{font-size:12.5px;color:var(--sub);letter-spacing:.14em;flex:none}
+.pager-bar{display:flex;align-items:center;gap:16px;padding:12px 2px 4px}
+.pager-btn{flex:none;min-height:42px;padding:9px 20px;border:1px solid var(--gold);background:var(--paper);
+  font-family:"Noto Serif SC",serif;font-size:14px;font-weight:900;letter-spacing:.18em;color:#7d6130;
+  transition:all .18s ease}
+.pager-btn:hover:not(:disabled){background:var(--ink);color:#e8cf96}
+.pager-btn:active:not(:disabled){transform:scale(.95)}
+.pager-btn:disabled{opacity:.32;cursor:default}
+.pager-mid{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+.pager-label{flex:none;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900;letter-spacing:.16em}
+.pager-count{flex:none;font-size:12.5px;color:var(--faint);letter-spacing:.1em}
+.pager-track{flex:1;min-width:36px;height:2px;background:var(--gold-soft);position:relative;overflow:hidden}
+.pager-track span{position:absolute;left:0;top:0;bottom:0;width:7%;
+  background:linear-gradient(90deg,#8a6d33,#e8cf96,#c9a45c);transition:width .6s cubic-bezier(.22,.8,.3,1)}
+.menu-book{position:relative;z-index:0;padding-bottom:2px}
+.menu-page{position:relative;z-index:0;margin:30px 0 38px;padding:30px 32px 22px;
+  background:linear-gradient(180deg,#fffef9,var(--paper) 55%,#fbf5e6);
+  border:1px solid var(--gold-soft);outline:1px solid rgba(176,141,79,.32);outline-offset:-10px;
+  box-shadow:0 22px 48px rgba(42,37,29,.13),0 4px 14px rgba(42,37,29,.07);
+  scroll-margin-top:var(--sticky-offset);
+  opacity:.42;transform:translateY(40px) scale(.988);
+  transition:opacity .65s cubic-bezier(.22,.8,.3,1),transform .7s cubic-bezier(.22,.8,.3,1),box-shadow .5s ease}
+.menu-page::before,.menu-page::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:#f3ead6;border:1px solid var(--line)}
+.menu-page::before{transform:translate(7px,9px) rotate(.35deg)}
+.menu-page::after{transform:translate(-6px,6px) rotate(-.3deg);background:#efe3c9}
+.menu-page.in-view{opacity:1;transform:none}
+.menu-page:hover{box-shadow:0 28px 56px rgba(42,37,29,.16),0 6px 18px rgba(42,37,29,.08)}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+  opacity:.35;transform:translateY(14px);transition:opacity .55s ease .05s,transform .6s cubic-bezier(.22,.8,.3,1) .05s}
+.menu-page.in-view .page-head{opacity:1;transform:none}
+.page-title{display:flex;align-items:center;gap:16px;min-width:0}
+.page-title .dot{flex:none;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);
+  box-shadow:0 0 0 4px rgba(201,164,92,.18)}
+.page-title h2{margin:0;font-family:"Noto Serif SC",serif;font-size:27px;font-weight:900;letter-spacing:.42em;line-height:1.25}
+.page-title p{margin:6px 0 0;font-size:12.5px;color:var(--sub);letter-spacing:.16em}
+.page-seal{flex:none;width:52px;height:52px;background:var(--ink);color:#e8cf96;border:1px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;
+  box-shadow:inset 0 0 0 1px rgba(201,164,92,.4),0 10px 22px rgba(20,18,16,.28);
+  opacity:0;transform:rotate(-9deg) scale(1.65);
+  transition:opacity .4s ease .26s,transform .45s cubic-bezier(.2,1.4,.4,1) .26s}
+.menu-page.in-view .page-seal{opacity:1;transform:rotate(-3deg) scale(1)}
+.page-seal b{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;line-height:1.05;letter-spacing:.06em}
+.page-seal small{font-size:9.5px;letter-spacing:.14em;color:#c9bda0}
+.page-line{position:relative;height:1px;margin:20px 0 24px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright) 55%,rgba(201,164,92,.15));
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform 1.05s cubic-bezier(.22,.8,.3,1) .18s}
+.page-line::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--gold);
+  transform:translate(-50%,-50%) rotate(45deg) scale(0);transition:transform .5s cubic-bezier(.2,1.4,.4,1) .75s}
+.menu-page.in-view .page-line{transform:scaleX(1)}
+.menu-page.in-view .page-line::after{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+@keyframes pageDishIn{from{opacity:0;transform:translateY(30px) scale(.965)}to{opacity:1;transform:none}}
+.menu-page.in-view .dish{animation:pageDishIn .58s cubic-bezier(.22,.8,.3,1) backwards;
+  animation-delay:calc(90ms + var(--i,0)*62ms)}
+.page-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.page-nav{flex:none;min-height:40px;padding:8px 18px;border:1px solid var(--gold-soft);background:transparent;
+  font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:900;letter-spacing:.16em;color:#7d6130;
+  transition:all .18s ease}
+.page-nav:hover:not(:disabled){background:var(--ink);color:#e8cf96;border-color:var(--gold)}
+.page-nav:active:not(:disabled){transform:scale(.95)}
+.page-nav:disabled{opacity:.3;cursor:default}
+.page-foot-mid{text-align:center;color:var(--gold);font-size:9px;letter-spacing:.9em;text-indent:.9em;line-height:1.5}
+.page-foot-mid small{display:block;font-family:"Noto Serif SC",serif;font-size:12px;font-weight:700;
+  letter-spacing:.3em;text-indent:.3em;color:var(--faint);margin-top:3px}
+/* floating page indicator: appears while browsing the menu book */
+.float-pager{position:fixed;left:50%;z-index:44;
+  bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(180deg,#1e1a14,#100e0b);border:1px solid var(--gold);color:#e8cf96;
+  box-shadow:0 16px 38px rgba(20,18,16,.45),inset 0 0 0 1px rgba(201,164,92,.25);
+  display:flex;flex-direction:row;align-items:stretch;text-align:center;
+  opacity:0;transform:translate(-50%,16px);pointer-events:none;visibility:hidden;
+  transition:opacity .4s ease,transform .45s cubic-bezier(.22,.8,.3,1),visibility 0s .45s}
+.float-pager.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;visibility:visible;transition-delay:0s}
+body.sheet-open .float-pager{opacity:0;transform:translate(-50%,16px);pointer-events:none;visibility:hidden}
+.float-pager button{min-width:46px;min-height:46px;font-size:17px;line-height:1;color:#e8cf96;transition:background .18s ease}
+.float-pager button:hover:not(:disabled){background:rgba(201,164,92,.18)}
+.float-pager button:active:not(:disabled){background:rgba(201,164,92,.3)}
+.float-pager button:disabled{opacity:.28;cursor:default}
+.float-pager .fp-mid{display:flex;align-items:center;gap:9px;padding:4px 14px;
+  border-left:1px solid rgba(201,164,92,.4);border-right:1px solid rgba(201,164,92,.4);white-space:nowrap}
+.float-pager .fp-mid b{font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:900;letter-spacing:.14em}
+.float-pager .fp-mid span{font-size:11.5px;color:#a99a7c;letter-spacing:.08em}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y proximity}
+  .menu-page{scroll-snap-align:start}
+}
+@media (max-width:720px){
+  .menu-page{margin:24px 0 32px;padding:24px 15px 18px;outline-offset:-7px}
+  .page-title h2{font-size:22px;letter-spacing:.3em}
+  .page-title{gap:12px}
+  .page-seal{width:46px;height:46px}
+  .page-seal b{font-size:16px}
+  .page-line{margin:16px 0 19px}
+  .page-foot{margin-top:19px;padding-top:14px}
+  .page-nav{padding:8px 13px;font-size:12.5px;letter-spacing:.08em}
+  .pager-bar{gap:10px}
+  .pager-btn{padding:9px 14px;font-size:13px;letter-spacing:.08em}
+  .pager-label{font-size:13.5px;letter-spacing:.08em}
+  .pager-count{display:none}
+  .menu-intro .menu-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-page,.page-head,.page-seal,.page-line{opacity:1!important;transform:none!important}
+  .page-line::after{transform:translate(-50%,-50%) rotate(45deg) scale(1)!important}
+  .menu-page.in-view .dish{animation:none!important}
+}
 @media (prefers-reduced-motion:reduce){
   .curtain,.side-orn,.fireworks{display:none!important}
   .hero-copy h2 .char,.hero-tags span{opacity:1!important;transform:none!important;filter:none!important}
@@ -676,10 +789,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 
 <div class="wrap">
   <div class="search-result" id="search-result" role="status"></div>
+  <div class="sec-head menu-intro">
+    <h2>御膳菜單</h2>
+    <span class="date" id="menu-count">共 67 道 · 分 14 頁呈上</span>
+    <span class="rule"></span>
+    <span class="menu-hint">上下滑動，一頁一頁慢慢看</span>
+  </div>
   <nav class="chips" aria-label="菜品分类">
     <div class="chips-in" id="chips"></div>
   </nav>
-  <main id="menu"></main>
+  <div class="pager-bar" aria-label="菜單翻頁">
+    <button type="button" class="pager-btn" id="page-prev">‹ 上一頁</button>
+    <div class="pager-mid">
+      <span class="pager-label" id="page-label">第壹頁 · 豬肉</span>
+      <span class="pager-count" id="page-count">1 / 14</span>
+      <span class="pager-track" aria-hidden="true"><span id="page-progress"></span></span>
+    </div>
+    <button type="button" class="pager-btn" id="page-next">下一頁 ›</button>
+  </div>
+  <main id="menu" class="menu-book"></main>
 </div>
 
 <section class="merchant wrap" id="merchant">
@@ -699,6 +827,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   </div>
 </section>
 <footer><span class="hand">恭請皇后娘娘用膳</span><br>江記御膳 — 菜品圖片為示意圖，點好送出，江大廚即刻開火</footer>
+
+<div class="float-pager" id="float-pager" aria-label="菜單翻頁">
+  <button type="button" id="float-prev" aria-label="上一頁">‹</button>
+  <div class="fp-mid"><b id="float-label">第壹頁</b><span id="float-count">1 / 14</span></div>
+  <button type="button" id="float-next" aria-label="下一頁">›</button>
+</div>
 
 <div class="cartbar" id="cartbar">
   <div class="cartbar-in">
@@ -836,6 +970,8 @@ var CATS=["全部","猪肉","牛肉","鸡肉","海鲜","素菜","豆制品","汤
 var CAT_TW={"猪肉":"豬肉","牛肉":"牛肉","鸡肉":"雞肉","海鲜":"海鮮","素菜":"素菜","豆制品":"豆製品","汤":"湯品","主食":"主食"};
 var cart={};           /* name -> qty */
 var curCat="猪肉", keyword="";
+var PAGE_SIZE=6;       /* 御膳菜單冊：每頁六道 */
+var menuPages=[], currentPage=0, pageIO=null;
 var whenSel="", noteTags={};
 var WHEN=["今晚","明晚","周末","江大厨看着办"];
 var NOTE_TAGS=["少辣","多放辣","不要香菜","少油","清淡一点","多放葱","不要蒜","炖烂一点"];
@@ -843,6 +979,20 @@ var ORDER_KEY="23fe0811-82ce-482e-905a-08b5f8af5718"; /* 订单推送：Web3Form
 
 function $(id){return document.getElementById(id)}
 function spiceTxt(n){return n===0?"不辣":("辣度 "+"🌶".repeat(n))}
+/* 頁碼用大寫中文數字，配御膳冊氣質：壹、貳、拾肆… */
+function cnNum(n){
+  var d=["零","壹","貳","參","肆","伍","陸","柒","捌","玖"];
+  if(n<10) return d[n];
+  var t=Math.floor(n/10), o=n%10;
+  return (t>1?d[t]:"")+"拾"+(o?d[o]:"");
+}
+/* 量出頂欄＋分類欄的實際高度，翻頁定位才不會被黏性欄遮住 */
+function syncStickyOffset(){
+  var head=document.querySelector(".topbar"), nav=document.querySelector(".chips");
+  if(!head||!nav) return;
+  document.documentElement.style.setProperty("--head-h",head.offsetHeight+"px");
+  document.documentElement.style.setProperty("--sticky-offset",(head.offsetHeight+nav.offsetHeight+12)+"px");
+}
 function imgSrc(d){return d.img}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2200)}
@@ -1011,8 +1161,83 @@ function renderChips(){
       +(picked?'<span class="chip-badge">'+picked+'</span>':"")
       +'</button>';
   }).join("");
+  syncStickyOffset();
 }
-function renderMenu(){
+function dishHtml(d,i,isSignature){
+  return '<article class="dish" style="--i:'+i+'">'
+    +'<div class="thumb" data-detail="'+d.name+'"><img src="'+imgSrc(d)+'" alt="'+d.name+'" width="400" height="300" loading="lazy" decoding="async">'
+    +(isSignature?'<span class="rank">本店招牌</span>':"")+'</div>'
+    +'<div class="info"><h3 data-detail="'+d.name+'">'+d.name+'</h3>'
+    +'<p class="desc">'+d.desc+'</p>'
+    +'<div class="tags"><span class="tag">⏱ '+d.time+'</span><span class="tag gray">'+d.level+'</span>'
+    +'<span class="tag'+(d.spice>=2?" hot":" gray")+'">'+spiceTxt(d.spice)+'</span></div>'
+    +'<div class="buy-row"><span class="free">招待<small>兩人份</small></span>'
+    +'<div data-qty="'+d.name+'">'+qtyHtml(d.name)+'</div></div>'
+    +'</div></article>';
+}
+/* 菜單冊分頁：每頁六道、同類相鄰，分類多就續下一頁 */
+function buildPages(){
+  var pages=[];
+  visibleCats().forEach(function(c){
+    var items=DISHES.filter(function(d){return d.cat===c&&matchKw(d)});
+    var catPages=Math.ceil(items.length/PAGE_SIZE);
+    for(var k=0;k<catPages;k++){
+      pages.push({cat:c,items:items.slice(k*PAGE_SIZE,(k+1)*PAGE_SIZE),
+        catPage:k+1,catPages:catPages,catTotal:items.length});
+    }
+  });
+  return pages;
+}
+function updatePager(){
+  var total=menuPages.length;
+  var pg=menuPages[currentPage];
+  var label=total?("第"+cnNum(currentPage+1)+"頁 · "+CAT_TW[pg.cat]):"無此菜品";
+  var count=total?((currentPage+1)+" / "+total):"0 / 0";
+  if($("page-label")) $("page-label").textContent=label;
+  if($("page-count")) $("page-count").textContent=count;
+  if($("page-progress")) $("page-progress").style.width=(total?((currentPage+1)/total*100):0)+"%";
+  if($("float-label")) $("float-label").textContent=total?("第"+cnNum(currentPage+1)+"頁"):"—";
+  if($("float-count")) $("float-count").textContent=count;
+  ["page-prev","float-prev"].forEach(function(id){if($(id))$(id).disabled=!total||currentPage<=0});
+  ["page-next","float-next"].forEach(function(id){if($(id))$(id).disabled=!total||currentPage>=total-1});
+}
+function observePages(){
+  var els=document.querySelectorAll(".menu-page");
+  if(pageIO){pageIO.disconnect();pageIO=null}
+  if(REDUCED||!("IntersectionObserver" in window)){
+    els.forEach(function(el){el.classList.add("in-view")}); return;
+  }
+  pageIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el=en.target; pageIO.unobserve(el); el.classList.add("in-view");
+      /* 預載下一頁圖片，翻過去不空白 */
+      var next=el.nextElementSibling;
+      if(next&&next.classList.contains("menu-page")){
+        next.querySelectorAll("img").forEach(function(img){
+          var pre=new Image(); pre.src=img.getAttribute("src");
+        });
+      }
+    });
+  },{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(el){pageIO.observe(el)});
+}
+function goToPage(i){
+  if(!menuPages.length) return;
+  currentPage=Math.max(0,Math.min(menuPages.length-1,i));
+  curCat=menuPages[currentPage].cat;
+  renderChips(); updatePager();
+  var el=document.querySelector('.menu-page[data-page="'+currentPage+'"]');
+  if(el) el.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});
+}
+function flipPage(delta){
+  if(!menuPages.length) return;
+  /* 還沒滑到菜單冊時，按下一頁先翻到第一頁 */
+  var first=document.querySelector(".menu-page");
+  if(delta>0&&first&&first.getBoundingClientRect().top>window.innerHeight*0.72){goToPage(0);return}
+  goToPage(currentPage+delta);
+}
+function renderMenu(keepPage){
   var cats=visibleCats();
   document.body.classList.toggle("searching",!!keyword);
   if(keyword){
@@ -1023,37 +1248,49 @@ function renderMenu(){
   }else{
     $("search-result").innerHTML="";
   }
-  if(!cats.length){
+  menuPages=buildPages();
+  if(!keepPage) currentPage=0;
+  currentPage=Math.max(0,Math.min(Math.max(0,menuPages.length-1),currentPage));
+  if(menuPages.length) curCat=menuPages[currentPage].cat;
+  var totalDishes=DISHES.filter(matchKw).length;
+  if($("menu-count")) $("menu-count").textContent="共 "+totalDishes+" 道 · 分 "+menuPages.length+" 頁呈上";
+  if(!cats.length||!menuPages.length){
     $("menu").innerHTML='<div class="empty"><span class="hand">哎呀，找不到這道菜</span>換個關鍵詞試試，繁體簡體都可以'
       +'<div class="suggest"><button type="button" data-search="排骨">排骨</button>'
       +'<button type="button" data-search="蝦仁">蝦仁</button>'
       +'<button type="button" data-search="腐竹">腐竹</button>'
       +'<button type="button" data-search="牛肉">牛肉</button></div></div>';
-    renderChips();
+    renderChips(); updatePager();
     return;
   }
-  var html="";
-  cats.forEach(function(c){
-    var items=DISHES.filter(function(d){return d.cat===c&&matchKw(d)});
-    html+='<div class="cat-title" id="cat-'+c+'"><span class="dot"></span><h2>'+CAT_TW[c]+'</h2><small>'+items.length+' 道</small><span class="rule"></span></div>';
-    html+='<div class="dish-grid">';
-    items.forEach(function(d,i){
-      html+='<article class="dish">'
-        +'<div class="thumb" data-detail="'+d.name+'"><img src="'+imgSrc(d)+'" alt="'+d.name+'" width="400" height="300" loading="lazy" decoding="async">'
-        +(i===0&&!keyword?'<span class="rank">本店招牌</span>':"")+'</div>'
-        +'<div class="info"><h3 data-detail="'+d.name+'">'+d.name+'</h3>'
-        +'<p class="desc">'+d.desc+'</p>'
-        +'<div class="tags"><span class="tag">⏱ '+d.time+'</span><span class="tag gray">'+d.level+'</span>'
-        +'<span class="tag'+(d.spice>=2?" hot":" gray")+'">'+spiceTxt(d.spice)+'</span></div>'
-        +'<div class="buy-row"><span class="free">招待<small>兩人份</small></span>'
-        +'<div data-qty="'+d.name+'">'+qtyHtml(d.name)+'</div></div>'
-        +'</div></article>';
-    });
-    html+='</div>';
-  });
-  $("menu").innerHTML=html;
+  var total=menuPages.length;
+  $("menu").innerHTML=menuPages.map(function(pg,pi){
+    var isFirstOfCat=pg.catPage===1;
+    return '<section class="menu-page" data-page="'+pi+'" data-cat="'+pg.cat+'"'
+      +(isFirstOfCat?' id="cat-'+pg.cat+'"':"")
+      +' aria-label="第'+(pi+1)+'頁 '+CAT_TW[pg.cat]+'">'
+      +'<header class="page-head"><div class="page-title"><span class="dot"></span><div>'
+      +'<h2>'+CAT_TW[pg.cat]+'</h2>'
+      +'<p>'+(keyword?"搜尋結果 · ":"")+"共 "+pg.catTotal+" 道"
+      +(pg.catPages>1?(" · 本類第 "+pg.catPage+" / "+pg.catPages+" 頁"):"")+'</p>'
+      +'</div></div>'
+      +'<div class="page-seal" aria-hidden="true"><b>'+cnNum(pi+1)+'</b><small>第 '+(pi+1)+' 頁</small></div>'
+      +'</header>'
+      +'<div class="page-line" aria-hidden="true"></div>'
+      +'<div class="dish-grid">'
+      +pg.items.map(function(d,i){return dishHtml(d,i,isFirstOfCat&&i===0&&!keyword)}).join("")
+      +'</div>'
+      +'<footer class="page-foot">'
+      +'<button type="button" class="page-nav" data-goto-page="'+(pi-1)+'"'+(pi===0?" disabled":"")+'>‹ 上一頁</button>'
+      +'<span class="page-foot-mid" aria-hidden="true">◆◆◆<small>第'+cnNum(pi+1)+'頁 · 共'+cnNum(total)+'頁</small></span>'
+      +(pi<total-1
+        ?'<button type="button" class="page-nav" data-goto-page="'+(pi+1)+'">下一頁 · '+CAT_TW[menuPages[pi+1].cat]+' ›</button>'
+        :'<button type="button" class="page-nav" disabled>菜單完 ◆</button>')
+      +'</footer></section>';
+  }).join("");
   renderChips();
-  observeReveals($("menu"),!!keyword);
+  updatePager();
+  observePages();
 }
 function cartItems(){return DISHES.filter(function(d){return cart[d.name]})}
 function cartTotal(){var t=0;cartItems().forEach(function(d){t+=cart[d.name]});return t}
@@ -1093,11 +1330,13 @@ function openSheet(id){
     var on=s.id===id; s.classList.toggle("show",on); s.setAttribute("aria-hidden",on?"false":"true");
   });
   document.body.style.overflow="hidden";
+  document.body.classList.add("sheet-open");
 }
 function closeSheets(){
   $("mask").classList.remove("show");
   document.querySelectorAll(".sheet").forEach(function(s){s.classList.remove("show");s.setAttribute("aria-hidden","true")});
   document.body.style.overflow="";
+  document.body.classList.remove("sheet-open");
 }
 function openDetail(name){
   var d=DISHES.filter(function(x){return x.name===name})[0];
@@ -1207,17 +1446,19 @@ function copyOrder(){
 
 /* events */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-when],[data-tag],[data-search],[data-clear-search]");
+  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-when],[data-tag],[data-search],[data-clear-search],[data-goto-page]");
   if(!t) return;
+  if(t.dataset.gotoPage!==undefined&&t.dataset.gotoPage!==""){goToPage(parseInt(t.dataset.gotoPage,10));return}
   if(t.dataset.search){applySearch(t.dataset.search,true);return}
   if(t.dataset.clearSearch){applySearch("",true);return}
   if(t.dataset.add) changeQty(t.dataset.add,1,t);
   else if(t.dataset.dec) changeQty(t.dataset.dec,-1);
   else if(t.dataset.detail) openDetail(t.dataset.detail);
   else if(t.dataset.cat){
-    curCat=t.dataset.cat; renderChips();
-    var sec=$("cat-"+curCat);
-    if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+    var target=-1;
+    menuPages.forEach(function(pg,i){if(target<0&&pg.cat===t.dataset.cat) target=i});
+    if(target>=0) goToPage(target);
+    else{curCat=t.dataset.cat;renderChips()}
   }
   else if(t.dataset.when){whenSel=whenSel===t.dataset.when?"":t.dataset.when;renderCheckout()}
   else if(t.dataset.tag){noteTags[t.dataset.tag]=!noteTags[t.dataset.tag];renderCheckout()}
@@ -1260,24 +1501,80 @@ $("copy-order").onclick=copyOrder;
 $("send-order").onclick=sendOrder;
 $("clear-cart").onclick=function(){
   cart={}; whenSel=""; noteTags={}; $("note").value=""; lastSentSig="";
-  renderDaily(); renderMenu(); renderCartBar(); renderCheckout(); toast("已清空，重新點吧");
+  renderDaily(); renderMenu(true); renderCartBar(); renderCheckout(); toast("已清空，重新點吧");
 };
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheets()});
 
-/* 分類標籤跟隨捲動高亮 */
+/* 翻頁跟隨捲動：頁碼、分類高亮、浮動頁碼指示 */
 var spyTick=false;
+var floatPagerEl=null;
+function spyPages(){
+  var book=$("menu");
+  if(!floatPagerEl) floatPagerEl=$("float-pager");
+  if(book&&floatPagerEl){
+    var br=book.getBoundingClientRect();
+    var shouldShow=br.top<window.innerHeight*0.78&&br.bottom>window.innerHeight*0.38;
+    if(shouldShow){
+      clearTimeout(floatPagerEl._hideH);
+      if(!floatPagerEl.parentNode){
+        document.body.appendChild(floatPagerEl);
+        updatePager();
+        requestAnimationFrame(function(){requestAnimationFrame(function(){
+          floatPagerEl.classList.add("show")})});
+      }else floatPagerEl.classList.add("show");
+    }else if(floatPagerEl.parentNode){
+      if(floatPagerEl.classList.contains("show")){
+        floatPagerEl.classList.remove("show");
+        clearTimeout(floatPagerEl._hideH);
+        floatPagerEl._hideH=setTimeout(function(){
+          if(floatPagerEl.parentNode&&!floatPagerEl.classList.contains("show"))
+            floatPagerEl.parentNode.removeChild(floatPagerEl);
+        },420);
+      }else floatPagerEl.parentNode.removeChild(floatPagerEl);
+    }
+  }
+  if(!menuPages.length) return;
+  var offset=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--sticky-offset"),10)||220;
+  var current=currentPage;
+  document.querySelectorAll(".menu-page").forEach(function(el){
+    if(el.getBoundingClientRect().top<=offset+90) current=parseInt(el.dataset.page,10);
+  });
+  if(current!==currentPage){
+    currentPage=current;
+    var cat=menuPages[currentPage].cat;
+    if(cat!==curCat){curCat=cat;renderChips()}
+    updatePager();
+  }
+}
 window.addEventListener("scroll",function(){
   if(spyTick) return; spyTick=true;
-  requestAnimationFrame(function(){
-    spyTick=false;
-    var cats=visibleCats(), current=null;
-    cats.forEach(function(c){
-      var sec=$("cat-"+c);
-      if(sec&&sec.getBoundingClientRect().top<=240) current=c;
-    });
-    if(current&&current!==curCat){curCat=current;renderChips()}
-  });
+  requestAnimationFrame(function(){spyTick=false;spyPages()});
 },{passive:true});
+window.addEventListener("resize",function(){syncStickyOffset();spyPages()});
+window.addEventListener("load",function(){syncStickyOffset();spyPages()});
+$("page-prev").onclick=function(){flipPage(-1)};
+$("page-next").onclick=function(){flipPage(1)};
+$("float-prev").onclick=function(){flipPage(-1)};
+$("float-next").onclick=function(){flipPage(1)};
+/* 左右滑動翻頁（上下滑動就是捲動菜單冊本身） */
+(function(){
+  var book=$("menu"),sx=0,sy=0,st=0;
+  book.addEventListener("touchstart",function(e){
+    var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; st=Date.now();
+  },{passive:true});
+  book.addEventListener("touchend",function(e){
+    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Date.now()-st>650) return;
+    if(Math.abs(dx)>72&&Math.abs(dx)>Math.abs(dy)*1.5) flipPage(dx<0?1:-1);
+  },{passive:true});
+})();
+/* 鍵盤左右鍵翻頁 */
+document.addEventListener("keydown",function(e){
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return;
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||document.body.classList.contains("sheet-open")) return;
+  flipPage(e.key==="ArrowRight"?1:-1);
+});
 
 /* daily carousel controls: arrows, dots, swipe, hover pause */
 $("daily-prev").onclick=function(){holdDaily();setDaily(dailyIdx-1)};
@@ -1481,24 +1778,6 @@ $("daily-dots").addEventListener("click",function(e){
     });
   }
 
-  /* category switch: title + cards cascade in */
-  document.addEventListener("click",function(e){
-    var chip=e.target.closest?e.target.closest("[data-cat]"):null;
-    if(!chip||REDUCED) return;
-    setTimeout(function(){
-      var sec=$("cat-"+chip.dataset.cat); if(!sec) return;
-      var grid=sec.nextElementSibling;
-      sec.classList.remove("cat-enter"); void sec.offsetWidth; sec.classList.add("cat-enter");
-      if(grid&&grid.classList.contains("dish-grid")){
-        Array.prototype.forEach.call(grid.children,function(card,i){
-          card.style.setProperty("--i",Math.min(i,8));
-        });
-        grid.classList.remove("cat-enter"); void grid.offsetWidth; grid.classList.add("cat-enter");
-        setTimeout(function(){grid.classList.remove("cat-enter");sec.classList.remove("cat-enter")},1150);
-      }
-    },30);
-  });
-
   /* quantity burst of gilt sparks on add */
   function burst(sourceEl){
     if(REDUCED||!sourceEl||!sourceEl.getBoundingClientRect||!document.body.animate) return;
@@ -1598,6 +1877,7 @@ $("daily-dots").addEventListener("click",function(e){
 
 renderDaily(); renderMenu(); renderCartBar();
 observeReveals(document.querySelector(".merchant"));
+syncStickyOffset(); spyPages();
 </script>
 </body>
 </html>
