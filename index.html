@@ -1133,6 +1133,243 @@ img{max-width:100%}
   .all-dishes{min-height:42px}
   .book-search{min-height:44px}
 }
+
+/* ---------- v23: fix clipped dish names / category strip on phones ----------
+   Root cause: .dish h3 and .desc have overflow:hidden, so as flex items
+   their automatic minimum size is 0 — when a card row was shorter than
+   its contents they were squeezed to a sliver (only the bottom strokes
+   of the dish name showed). The fret frame (z-index:6) also painted
+   over the right-hand category buttons and card edges. */
+.page-face::before{z-index:1}              /* frame behind content, never over it */
+.book .dish .info{min-height:0;overflow:hidden}
+.book .dish .info>*{flex:none}             /* name/desc/buy-row never shrink */
+.book .dish h3{line-height:1.32}
+.book .dish .buy-row{margin-top:auto}
+.daily-leaf .d-info{min-height:0;overflow:hidden}
+.daily-leaf .d-info>*{flex:none}
+.cat-strip button{min-width:0;white-space:nowrap}
+.cat-strip .cat-badge{position:absolute;top:-7px;right:-4px;margin:0;z-index:2}
+
+@media (max-width:720px){
+  /* slimmer chrome so the book gets the height */
+  .app-top{padding:6px 10px;gap:8px}
+  .app-top .stamp{width:34px;height:34px}
+  .top-nav{gap:6px}
+  .top-nav button{min-height:36px;padding:6px 10px;font-size:12.5px}
+  .stage{padding:5px 5px 4px}
+  .book-wrap{padding:0}
+  .book{box-shadow:0 24px 50px rgba(20,18,16,.32),2px 2px 0 #f3ead6,4px 4px 0 #e7d9ba}
+  .book::before{width:16px;background-size:auto,12px 56px}
+  .book::after{width:5px}
+  .bottom-bar{gap:7px;padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-bar .pager-btn{min-height:40px;padding:7px 9px}
+  .cart-btn{min-height:42px;padding:4px 10px 4px 6px}
+  .cart-btn .cart-icon{width:32px;height:32px}
+  /* page: tighter padding, thinner fret frame inside the margins */
+  .page-face{padding:14px 15px 12px 21px}
+  .page-face::before{inset:5px;outline-offset:2px;
+    background-size:auto 10px,auto 10px,10px auto,10px auto}
+  .page-face.is-cover,.page-face.is-back{padding:24px 18px 20px 26px}
+  .page-head{gap:10px}
+  .page-title{gap:9px}
+  .page-title h2{font-size:21px;letter-spacing:.18em}
+  .page-title p{font-size:11px;letter-spacing:.03em;margin-top:2px;white-space:nowrap}
+  .page-seal{width:40px;height:40px}
+  .page-seal b{font-size:15px}
+  .page-seal small{font-size:8.5px}
+  .page-line{margin:7px 0 8px}
+  /* categories: ONE compact row (豆製品 gets a wider cell), all 8 visible */
+  .cat-strip{grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.42fr 1fr 1fr;gap:5px;margin-bottom:8px}
+  .cat-strip button{min-height:36px;padding:6px 0;font-size:13px;letter-spacing:.02em}
+  /* dish cards: name + one-line desc + buy row always fit the row */
+  .book .dish-grid,.book .dish-grid.count-2,.book .dish-grid.count-1{gap:8px}
+  .book .dish{flex-direction:row}
+  .book .dish .thumb{flex:0 0 35%}
+  .book .dish .rank{left:6px;top:6px;font-size:10.5px;padding:4px 7px 4px 10px;letter-spacing:.18em}
+  .book .dish .info{padding:9px 11px 10px}
+  .book .dish h3{font-size:20px;line-height:1.28;margin-bottom:2px;letter-spacing:.03em}
+  .book .dish .desc{font-size:12.5px;line-height:1.45;-webkit-line-clamp:1}
+  .book .dish .tags{display:none}
+  .book .dish .buy-row{gap:8px;padding-top:7px}
+  .book .dish .free{font-size:13.5px;letter-spacing:.12em}
+  .book .dish .free small{display:none}
+  .add-btn{min-height:42px;padding:8px 6px;font-size:15.5px;letter-spacing:.14em}
+  .qty button{width:42px;height:42px;font-size:21px}
+  .corner-hint{width:30px;height:30px}
+  /* daily leaf: same treatment */
+  .daily-leaf .daily-grid{gap:8px}
+  .daily-leaf .daily-item{padding:8px;gap:10px}
+  .daily-leaf .daily-item .d-photo{flex:0 0 35%}
+  .daily-leaf .daily-item h3{font-size:19px;line-height:1.3;margin:0 0 3px}
+  .daily-leaf .daily-item .d-row{gap:8px;padding-top:7px}
+  /* contents leaf: a little more air */
+  .book-search{min-height:44px}
+  .book-search input{min-height:42px}
+  .all-dishes{min-height:44px}
+}
+@media (max-width:380px){
+  .cat-strip button{font-size:12px}
+  .page-title p{font-size:10.5px}
+  .book .dish h3{font-size:19px}
+}
+/* short phone screens (in-app chrome eats height): drop the desc line
+   rather than ever squeezing the dish name or the add button */
+@media (max-width:720px) and (max-height:640px){
+  .page-face{padding:11px 14px 10px 20px}
+  .page-seal{width:36px;height:36px}
+  .page-line{margin:5px 0 6px}
+  .cat-strip{margin-bottom:7px}
+  .cat-strip button{min-height:32px}
+  .book .dish .info{padding:7px 10px 8px}
+  .book .dish h3{font-size:18.5px}
+  .book .dish .desc{display:none}
+  .book .dish .buy-row{padding-top:6px}
+  .add-btn{min-height:38px;font-size:15px}
+  .qty button{width:38px;height:38px}
+  .daily-leaf .daily-item h3{font-size:18px}
+  .daily-leaf .daily-item .d-meta{display:none}
+}
+/* landscape / very short: 3 columns again, still nothing squeezed */
+@media (max-height:560px){
+  .page-face{padding:10px 14px 10px 20px}
+  .page-title h2{font-size:19px}
+  .page-seal{width:34px;height:34px}
+  .page-line{margin:5px 0 6px}
+  .cat-strip{grid-template-columns:1fr 1fr 1fr 1fr 1fr 1.42fr 1fr 1fr;gap:5px;margin-bottom:7px}
+  .cat-strip button{min-height:32px;font-size:12.5px;padding:5px 0}
+  .book .dish{flex-direction:column}
+  .book .dish .thumb{flex:1;min-height:0}
+  .book .dish .info{padding:8px 11px 9px}
+  .book .dish h3{font-size:17.5px}
+  .book .dish .buy-row{padding-top:6px}
+  .add-btn{min-height:38px;font-size:15px}
+  .qty button{width:38px;height:38px}
+  .daily-leaf .daily-item{flex-direction:column}
+  .daily-leaf .daily-item .d-photo{flex:1;min-height:0}
+  .daily-leaf .daily-item h3{font-size:17.5px}
+}
+
+/* ---------- v24: slim top, hamburger menu, swipe-only, cart fab ----------
+   Bottom bar removed; categories live in the hamburger panel only;
+   the book now fills the screen under a one-line header. */
+.app-top{padding:8px 14px;gap:12px;max-width:100vw}
+.app-top .stamp{width:36px;height:36px;font-size:13px}
+.app-brand{display:block}
+.app-brand h1{font-size:17px;letter-spacing:.32em;white-space:nowrap}
+.menu-btn{flex:none;width:44px;height:44px;border:1px solid rgba(201,164,92,.65);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  transition:background .18s ease,transform .12s ease}
+.menu-btn span{display:block;width:19px;height:2px;background:#e8cf96;transition:transform .22s ease,opacity .18s ease}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn.open{background:linear-gradient(180deg,#c9a45c,#a9853f)}
+.menu-btn.open span{background:#171410}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hamburger panel: a small imperial directory page */
+.menu-mask{position:fixed;inset:0;z-index:55;background:rgba(10,8,6,.55);
+  opacity:0;pointer-events:none;transition:opacity .22s ease}
+.menu-mask.show{opacity:1;pointer-events:auto}
+.menu-panel{position:fixed;z-index:60;top:62px;right:10px;
+  width:min(344px,calc(100vw - 20px));
+  max-height:calc(100dvh - 76px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  color:#f2ead8;border:1px solid var(--gold-bright);
+  outline:1px solid rgba(201,164,92,.35);outline-offset:-6px;
+  background:
+    radial-gradient(circle at 88% -6%,rgba(201,164,92,.22),transparent 16rem),
+    linear-gradient(160deg,#221c13,#100e0b 60%,#191410);
+  box-shadow:0 28px 60px rgba(0,0,0,.55);
+  padding:18px 18px 16px;
+  opacity:0;pointer-events:none;transform:translateY(-10px) scale(.98);transform-origin:top right;
+  transition:opacity .22s ease,transform .22s cubic-bezier(.22,.8,.3,1)}
+.menu-panel.show{opacity:1;pointer-events:auto;transform:none}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.menu-head h2{margin:0;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;letter-spacing:.34em;color:#f6efdd}
+.menu-head p{margin:5px 0 0;font-size:11.5px;letter-spacing:.14em;color:#a99a7c}
+.menu-close{flex:none;width:38px;height:38px;border:1px solid rgba(201,164,92,.6);color:#e8cf96;font-size:15px}
+.menu-close:active{transform:scale(.92);background:rgba(201,164,92,.18)}
+.menu-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.menu-actions button{position:relative;min-height:46px;padding:8px 2px;
+  border:1px solid rgba(201,164,92,.55);color:#e8cf96;background:rgba(255,253,247,.04);
+  font-family:"Noto Serif SC",serif;font-size:14.5px;font-weight:900;letter-spacing:.1em;white-space:nowrap;
+  transition:all .16s ease}
+.menu-actions button:active{transform:scale(.95);background:linear-gradient(180deg,#c9a45c,#a9853f);color:#171410}
+.menu-cart-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
+  padding:0 5px;margin-left:5px;border-radius:999px;background:var(--seal);color:#fff;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:900;vertical-align:2px}
+.menu-cart-badge:empty{display:none}
+.menu-sec{display:flex;align-items:center;gap:12px;margin:18px 0 10px;
+  font-family:"Noto Serif SC",serif;font-size:13px;font-weight:900;letter-spacing:.34em;color:var(--gold-bright)}
+.menu-sec::after{content:"";flex:1;border-top:1px solid rgba(201,164,92,.4)}
+.menu-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.menu-cat{position:relative;display:flex;align-items:baseline;gap:8px;min-height:50px;
+  padding:10px 12px;border:1px solid rgba(201,164,92,.35);background:rgba(255,253,247,.045);
+  color:#f2ead8;text-align:left;transition:all .16s ease}
+.menu-cat:active{transform:scale(.96)}
+.menu-cat.on{background:linear-gradient(180deg,#c9a45c,#a9853f);color:#171410;border-color:var(--gold-bright)}
+.menu-cat-name{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:900;letter-spacing:.22em;white-space:nowrap}
+.menu-cat-meta{font-size:11px;color:#a99a7c;letter-spacing:.06em;white-space:nowrap}
+.menu-cat.on .menu-cat-meta{color:rgba(23,20,16,.65)}
+.menu-cat-badge{position:absolute;top:-7px;right:-5px;min-width:20px;height:20px;padding:0 6px;
+  border-radius:999px;background:var(--seal);color:#fff;font-size:11.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center}
+.menu-all{width:100%;min-height:48px;margin-top:12px;border:1px solid var(--gold-bright);
+  background:linear-gradient(180deg,#e0c07c,#b08d4f);color:#171410;
+  font-family:"Noto Serif SC",serif;font-size:15px;font-weight:900;letter-spacing:.2em}
+.menu-all:active{transform:scale(.98);filter:brightness(.94)}
+
+/* small floating cart, bottom-right; page keeps clear space under it */
+.cart-fab{position:fixed;z-index:45;
+  right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:52px;height:52px;border:1px solid var(--gold-bright);color:#e8cf96;
+  background:linear-gradient(180deg,#241e15,#100e0b);
+  box-shadow:0 14px 32px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,164,92,.3);
+  display:flex;align-items:center;justify-content:center;transition:transform .12s ease}
+.cart-fab:active{transform:scale(.93)}
+.cart-fab .cart-icon{width:auto;height:auto;border:0;display:flex}
+.cart-fab .cart-badge{top:-8px;right:-8px;display:none}
+.cart-fab.has{color:#171410;background:linear-gradient(180deg,#e0c07c,#b08d4f)}
+.cart-fab.has .cart-badge{display:flex}
+.cart-fab.bounce .cart-icon{animation:cartBounce .55s cubic-bezier(.22,.8,.3,1)}
+.cart-fab .cart-badge.flip{animation:badgePop .45s ease}
+
+/* book fills the freed space; bottom padding keeps cards clear of the fab */
+.stage{padding:8px 10px 10px;max-width:100vw}
+.page-face{padding-bottom:64px}
+.page-face.is-cover,.page-face.is-back{padding-bottom:64px}
+.cover-note{letter-spacing:.1em;max-width:34em;margin-left:auto;margin-right:auto;line-height:2}
+.cover-actions{flex-wrap:wrap}
+.swipe-hint{margin-top:auto;padding-top:18px;text-align:center;
+  font-family:"Noto Serif SC",serif;font-size:12.5px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:var(--faint)}
+.search-leaf .leaf-body{gap:16px}
+.search-leaf .book-search{min-height:54px}
+.search-leaf .hot-row button{min-height:42px;padding:8px 18px;font-size:14.5px}
+@media (max-width:720px){
+  .app-top{padding:7px 10px;gap:10px}
+  .app-top .stamp{width:34px;height:34px}
+  .app-brand h1{font-size:16px}
+  .menu-btn{width:42px;height:42px}
+  .menu-panel{top:58px;right:8px;padding:16px 15px 14px}
+  .stage{padding:6px 6px 8px}
+  .page-face{padding-bottom:62px}
+  .page-face.is-cover,.page-face.is-back{padding-bottom:62px}
+  .cart-fab{width:50px;height:50px;right:12px}
+  /* taller rows now: two-line desc fits again */
+  .book .dish .desc{-webkit-line-clamp:2}
+}
+@media (max-width:720px) and (max-height:640px){
+  .page-face{padding-bottom:58px}
+  .book .dish .desc{display:none}
+}
+@media (max-height:560px){
+  .page-face{padding-bottom:58px}
+  .menu-panel{top:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-panel,.menu-mask,.menu-btn span{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1149,18 +1386,30 @@ img{max-width:100%}
 </div>
 
 <header class="app-top">
-  <div class="stamp">江<br>記</div>
-  <div class="app-brand">
-    <h1>江記御膳</h1>
-    <p>IMPERIAL HOME KITCHEN</p>
-  </div>
+  <div class="stamp" aria-hidden="true">江<br>記</div>
+  <div class="app-brand"><h1>江記御膳</h1></div>
   <div class="spacer"></div>
-  <nav class="top-nav" aria-label="御膳冊導覽">
-    <button type="button" id="nav-daily" data-goto-type="daily">今日推薦</button>
-    <button type="button" id="nav-search" data-goto-type="search">目錄 · 搜尋</button>
-    <button type="button" id="nav-order" data-goto-type="order">訂單頁</button>
-  </nav>
+  <button type="button" class="menu-btn" id="menu-btn" aria-label="開啟目錄：分類、搜尋、推薦、訂單"
+    aria-expanded="false" aria-controls="menu-panel">
+    <span></span><span></span><span></span>
+  </button>
 </header>
+
+<div class="menu-mask" id="menu-mask" aria-hidden="true"></div>
+<section class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="御膳目錄" aria-hidden="true">
+  <div class="menu-head">
+    <div><h2>御膳目錄</h2><p>點分類直達 · 左右滑動翻頁</p></div>
+    <button type="button" class="menu-close" id="menu-close" aria-label="關閉目錄">✕</button>
+  </div>
+  <div class="menu-actions">
+    <button type="button" data-goto-type="daily">今日推薦</button>
+    <button type="button" data-goto-type="search">搜尋菜品</button>
+    <button type="button" data-goto-type="order">訂單頁<span class="menu-cart-badge" id="menu-cart-badge"></span></button>
+  </div>
+  <div class="menu-sec">菜品分類</div>
+  <div class="menu-cats" id="menu-cats"></div>
+  <button type="button" class="menu-all" data-all="1" id="menu-all">全部菜品 ›</button>
+</section>
 
 <main class="stage">
   <div class="book-wrap">
@@ -1177,22 +1426,12 @@ img{max-width:100%}
   </div>
 </main>
 
-<footer class="bottom-bar" aria-label="翻頁與購物車">
-  <button type="button" class="pager-btn" id="page-prev">‹ 上一頁</button>
-  <div class="pager-mid">
-    <span class="pager-label" id="page-label">封面 · 江記御膳</span>
-    <span class="pager-count" id="page-count">1 / 1</span>
-    <span class="pager-track" aria-hidden="true"><span id="page-progress"></span></span>
-  </div>
-  <button type="button" class="pager-btn" id="page-next">啟封 ›</button>
-  <button type="button" class="cart-btn" id="open-checkout" aria-label="翻到訂單頁">
-    <span class="cart-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
-      <span class="cart-badge" id="cart-badge">0</span>
-    </span>
-    <span class="cart-txt"><b id="cart-count">還沒選菜</b><span id="cart-names">挑幾道喜歡的，慢慢看</span></span>
-  </button>
-</footer>
+<button type="button" class="cart-fab" id="open-checkout" aria-label="翻到訂單頁，還沒選菜">
+  <span class="cart-icon">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
+  </span>
+  <span class="cart-badge" id="cart-badge">0</span>
+</button>
 
 <div class="mask" id="mask"></div>
 
@@ -1459,18 +1698,16 @@ function cartItems(){return DISHES.filter(function(d){return cart[d.name]})}
 function cartTotal(){var t=0;cartItems().forEach(function(d){t+=cart[d.name]});return t}
 var lastCartTotal=0;
 function renderCartBar(){
-  var items=cartItems(), total=cartTotal();
+  var total=cartTotal();
   var btn=$("open-checkout");
   btn.classList.toggle("has",total>0);
-  $("cart-badge").textContent=total;
-  $("cart-count").textContent=total?("已選 "+total+" 道"):"還沒選菜";
-  $("cart-names").textContent=total
-    ? items.map(function(d){return d.name+"×"+cart[d.name]}).join("、")
-    : "挑幾道喜歡的，慢慢看";
+  btn.setAttribute("aria-label",total?("翻到訂單頁，已選 "+total+" 道"):"翻到訂單頁，還沒選菜");
+  var badge=$("cart-badge");
+  badge.textContent=total;
+  var mb=$("menu-cart-badge"); if(mb) mb.textContent=total?total:"";
   if(total!==lastCartTotal){
     lastCartTotal=total;
-    var label=$("cart-count");
-    if(label&&!REDUCED){label.classList.remove("flip");void label.offsetWidth;label.classList.add("flip")}
+    if(badge&&!REDUCED){badge.classList.remove("flip");void badge.offsetWidth;badge.classList.add("flip")}
   }
 }
 function refreshQty(name){
@@ -1481,10 +1718,6 @@ function refreshQty(name){
   var dq=$("detail-qty"); if(dq&&dq.dataset.name===name) dq.innerHTML=qtyHtml(name);
   renderCartBar();
   var leaf=leaves[currentLeaf];
-  if(leaf&&leaf.type==="dish"&&!flipState){
-    var strip=$("book-front").querySelector(".cat-strip");
-    if(strip) strip.outerHTML=catStripHtml(leaf.cat);
-  }
   if(leaf&&leaf.type==="order"&&!flipState) rerenderOrderLeaf();
 }
 function changeQty(name,delta,sourceEl,delay,silent){
@@ -1577,10 +1810,9 @@ function coverHtml(){
     +'<div class="cover-plaque"><div class="cover-title">江記御膳</div>'
     +'<span class="cover-seal" aria-hidden="true">御<br>膳</span></div>'
     +'<div><div class="cover-sub">皇后娘娘專享</div>'
-    +'<div class="cover-note">共 '+DISHES.length+' 道家常菜 · 每頁三道大圖 · 全冊共 '+leaves.length+' 頁<br>左右滑動翻頁，或點目錄直達分類</div>'
+    +'<div class="cover-note">共 '+DISHES.length+' 道家常菜 · 每頁三道大圖<br>左右滑動翻頁 · 右上角目錄選分類</div>'
     +'<div class="cover-actions" style="margin-top:22px">'
     +'<button type="button" class="cover-open" data-goto-page="1">啟封御膳 ›</button>'
-    +'<button type="button" class="back-ghost" data-goto-type="search">目錄 · 搜尋</button>'
     +'</div></div>';
 }
 function dailyHtml(leafIdx){
@@ -1603,32 +1835,22 @@ function searchHtml(leafIdx){
   var hint=keyword
     ? (found?('已篩選「<b>'+esc(keyword)+'</b>」，共 <b>'+found+'</b> 道菜，翻到下一頁查看；點分類或清除搜尋看全部。')
             :('「<b>'+esc(keyword)+'</b>」沒有找到符合的菜，換個關鍵詞試試，繁體簡體都可以。'))
-    : "輸入菜名或食材搜尋，繁體簡體都可以；或從下方目錄直接翻到想吃的分類。";
-  var toc=CATS.slice(1).map(function(c){
-    var n=DISHES.filter(function(d){return d.cat===c&&matchKw(d)}).length;
-    var picked=0;
-    DISHES.forEach(function(d){if(d.cat===c&&cart[d.name]) picked+=cart[d.name]});
-    return '<button type="button" class="toc-item" data-cat="'+c+'">'
-      +(picked?'<span class="toc-badge">'+picked+'</span>':"")
-      +'<span class="toc-name">'+CAT_TW[c]+'</span>'
-      +'<span class="toc-meta">'+(keyword?(n+" 道符合"):(n+" 道"))+'</span></button>';
-  }).join("");
+    : "輸入菜名或食材搜尋，繁體簡體都可以；想按分類挑，點右上角目錄。";
   var hot=["排骨","蝦仁","腐竹","牛肉","三杯雞","湯"].map(function(k){
     return '<button type="button" data-search="'+k+'">'+k+'</button>';
   }).join("");
-  return pageHeadHtml("目錄 · 搜尋","共 "+DISHES.length+" 道菜 · 封面之後，整冊都在這裡",leafIdx)
+  return pageHeadHtml("搜尋菜品","共 "+DISHES.length+" 道菜 · 分類在右上角目錄",leafIdx)
     +'<div class="leaf-body">'
     +'<div class="book-search" role="search">'
     +'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
-    +'<input type="search" data-search-input placeholder="搜尋御膳菜品：排骨、蝦仁、腐竹…" value="'+esc(keyword)+'" autocomplete="off" enterkeyhint="search" aria-label="搜尋菜品">'
+    +'<input type="search" data-search-input placeholder="搜尋菜品：排骨、蝦仁…" value="'+esc(keyword)+'" autocomplete="off" enterkeyhint="search" aria-label="搜尋菜品">'
     +(keyword?'<button type="button" class="s-clear" data-clear-search="1" aria-label="清除搜尋">✕</button>':"")
     +'<button type="button" class="s-btn" data-do-search="1">搜尋</button>'
     +'</div>'
     +'<div class="search-hint" data-search-hint>'+hint+'</div>'
     +'<div class="hot-row"><span class="hot-label">熱門</span>'+hot+'</div>'
-    +'<button type="button" class="all-dishes" data-all="1">全部菜品 · '+DISHES.length+' 道 ›</button>'
-    +'<div class="toc-title">御膳目錄 · 點分類直達</div>'
-    +'<div class="toc-grid">'+toc+'</div>'
+    +'<button type="button" class="all-dishes" data-open-menu="1">開啟目錄 · 按分類挑菜 ›</button>'
+    +'<div class="swipe-hint" aria-hidden="true">‹ 左右滑動翻頁 ›</div>'
     +'</div>';
 }
 function dishHtml(d,i,isSignature){
@@ -1643,22 +1865,12 @@ function dishHtml(d,i,isSignature){
     +'<div data-qty="'+d.name+'">'+qtyHtml(d.name)+'</div></div>'
     +'</div></article>';
 }
-function catStripHtml(activeCat){
-  return '<nav class="cat-strip" aria-label="分類快速跳轉">'+CATS.slice(1).map(function(c){
-    var picked=0;
-    DISHES.forEach(function(d){if(d.cat===c&&cart[d.name]) picked+=cart[d.name]});
-    return '<button type="button" class="'+(c===activeCat?"on":"")+'" data-cat="'+c+'"'
-      +' aria-label="翻到'+CAT_TW[c]+'類"'+(c===activeCat?' aria-current="true"':"")+'>'
-      +CAT_TW[c]+(picked?'<span class="cat-badge">'+picked+'</span>':"")+'</button>';
-  }).join("")+'</nav>';
-}
 function dishPageHtml(leaf,leafIdx){
   var pg=menuPages[leaf.page];
   return pageHeadHtml(CAT_TW[pg.cat],
       (keyword?("搜尋「"+esc(keyword)+"」 · "):"")+"共 "+pg.catTotal+" 道"
       +(pg.catPages>1?(" · 本類第 "+pg.catPage+" / "+pg.catPages+" 頁"):"")
-      +" · 點菜名看大圖",leafIdx)
-    +catStripHtml(pg.cat)
+      +" · 左右滑動翻頁",leafIdx)
     +'<div class="dish-grid count-'+pg.items.length+'">'
     +pg.items.map(function(d,i){return dishHtml(d,i,pg.catPage===1&&i===0&&!keyword)}).join("")
     +'</div>';
@@ -1733,22 +1945,11 @@ function leafHtml(idx){
 
 /* ---------- pager chrome ---------- */
 function updatePager(){
-  var total=leaves.length,book=$("book"),leaf=leaves[currentLeaf];
-  $("page-label").textContent=leafLabel(leaf);
-  $("page-count").textContent=(currentLeaf+1)+" / "+total;
-  $("page-progress").style.width=(total?((currentLeaf+1)/total*100):0)+"%";
-  var prev=$("page-prev"),next=$("page-next");
-  prev.disabled=currentLeaf<=0;
-  prev.textContent=currentLeaf===1?"‹ 封面":"‹ 上一頁";
-  next.disabled=currentLeaf>=total-1;
-  next.textContent=currentLeaf===0?"啟封 ›":(currentLeaf===total-2?"封底 ›":"下一頁 ›");
+  var total=leaves.length,book=$("book");
   book.classList.toggle("can-prev",currentLeaf>0);
   book.classList.toggle("can-next",currentLeaf<total-1);
   book.classList.toggle("at-cover",currentLeaf===0);
   book.classList.toggle("at-back",currentLeaf===total-1);
-  $("nav-daily").classList.toggle("on",!!leaf&&leaf.type==="daily");
-  $("nav-search").classList.toggle("on",!!leaf&&(leaf.type==="search"||leaf.type==="dish"));
-  $("nav-order").classList.toggle("on",!!leaf&&leaf.type==="order");
 }
 function renderCurrent(){
   var book=$("book"),front=$("book-front"),under=$("book-under");
@@ -2051,10 +2252,49 @@ function openDetail(name){
   $("detail-done").onclick=closeSheets;
 }
 
+/* ---------- hamburger menu: categories / search / daily / order ---------- */
+function renderMenu(){
+  var leaf=leaves[currentLeaf];
+  $("menu-cats").innerHTML=CATS.slice(1).map(function(c){
+    var n=DISHES.filter(function(d){return d.cat===c}).length;
+    var picked=0;
+    DISHES.forEach(function(d){if(d.cat===c&&cart[d.name]) picked+=cart[d.name]});
+    var on=leaf&&leaf.type==="dish"&&leaf.cat===c&&!keyword;
+    return '<button type="button" class="menu-cat'+(on?" on":"")+'" data-cat="'+c+'"'
+      +(on?' aria-current="true"':"")+'>'
+      +'<span class="menu-cat-name">'+CAT_TW[c]+'</span>'
+      +'<span class="menu-cat-meta">'+n+' 道</span>'
+      +(picked?'<span class="menu-cat-badge">'+picked+'</span>':"")
+      +'</button>';
+  }).join("");
+  $("menu-all").textContent="全部菜品 · "+DISHES.length+" 道 ›";
+  var total=cartTotal(), mb=$("menu-cart-badge");
+  if(mb) mb.textContent=total?total:"";
+}
+function openMenu(){
+  renderMenu();
+  document.body.classList.add("menu-open");
+  $("menu-panel").classList.add("show");
+  $("menu-panel").setAttribute("aria-hidden","false");
+  $("menu-mask").classList.add("show");
+  $("menu-btn").classList.add("open");
+  $("menu-btn").setAttribute("aria-expanded","true");
+  $("menu-close").focus();
+}
+function closeMenu(){
+  if(!document.body.classList.contains("menu-open")) return;
+  document.body.classList.remove("menu-open");
+  $("menu-panel").classList.remove("show");
+  $("menu-panel").setAttribute("aria-hidden","true");
+  $("menu-mask").classList.remove("show");
+  $("menu-btn").classList.remove("open");
+  $("menu-btn").setAttribute("aria-expanded","false");
+}
+
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
   if(Date.now()<suppressClickUntil||flipState) return;
-  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-all],[data-when],[data-tag],[data-search],[data-clear-search],[data-do-search],[data-add-daily],[data-goto-page],[data-goto-type],[data-action]");
+  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-all],[data-when],[data-tag],[data-search],[data-clear-search],[data-do-search],[data-add-daily],[data-goto-page],[data-goto-type],[data-action],[data-open-menu]");
   if(!t) return;
   if(t.dataset.action){
     if(t.dataset.action==="send") sendOrder();
@@ -2062,8 +2302,9 @@ document.addEventListener("click",function(e){
     else if(t.dataset.action==="clear") clearCart();
     return;
   }
-  if(t.dataset.all){showAllDishes();return}
-  if(t.dataset.gotoType){goToType(t.dataset.gotoType);return}
+  if(t.dataset.openMenu){openMenu();return}
+  if(t.dataset.all){closeMenu();showAllDishes();return}
+  if(t.dataset.gotoType){closeMenu();goToType(t.dataset.gotoType);return}
   if(t.dataset.gotoPage!==undefined&&t.dataset.gotoPage!==""){goToPage(parseInt(t.dataset.gotoPage,10));return}
   if(t.dataset.addDaily){
     var items=$("book-front").querySelectorAll(".daily-item");
@@ -2083,7 +2324,7 @@ document.addEventListener("click",function(e){
   if(t.dataset.add) changeQty(t.dataset.add,1,t);
   else if(t.dataset.dec) changeQty(t.dataset.dec,-1);
   else if(t.dataset.detail) openDetail(t.dataset.detail);
-  else if(t.dataset.cat) jumpToCat(t.dataset.cat);
+  else if(t.dataset.cat){closeMenu();jumpToCat(t.dataset.cat)}
   else if(t.dataset.when){whenSel=whenSel===t.dataset.when?"":t.dataset.when;rerenderOrderLeaf()}
   else if(t.dataset.tag){noteTags[t.dataset.tag]=!noteTags[t.dataset.tag];rerenderOrderLeaf()}
 });
@@ -2130,14 +2371,17 @@ document.addEventListener("keydown",function(e){
     applySearch(value);
     return;
   }
-  if(e.key==="Escape"){closeSheets();return}
+  if(e.key==="Escape"){if(document.body.classList.contains("menu-open"))closeMenu();else closeSheets();return}
   if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return;
-  if(tag==="INPUT"||tag==="TEXTAREA"||document.body.classList.contains("sheet-open")) return;
+  if(tag==="INPUT"||tag==="TEXTAREA"||document.body.classList.contains("sheet-open")||document.body.classList.contains("menu-open")) return;
   flipPage(e.key==="ArrowRight"?1:-1);
 });
-$("page-prev").onclick=function(){flipPage(-1)};
-$("page-next").onclick=function(){flipPage(1)};
-$("open-checkout").onclick=function(){goToType("order")};
+$("open-checkout").onclick=function(){closeMenu();goToType("order")};
+$("menu-btn").onclick=function(){
+  if(document.body.classList.contains("menu-open")) closeMenu(); else openMenu();
+};
+$("menu-close").onclick=closeMenu;
+$("menu-mask").onclick=closeMenu;
 $("mask").onclick=closeSheets;
 
 /* 翻頁操作：拖拽 / 滑動跟手翻頁、頁角輕觸 */
@@ -2184,13 +2428,7 @@ $("mask").onclick=closeSheets;
       animateFlip(complete?1:0,complete?240+(1-t)*430:300);
       return;
     }
-    if(cancelled||Date.now()-d.t0>450) return;
-    if(Math.abs(e.clientX-d.sx)>10||Math.abs(e.clientY-d.sy)>10) return;
-    if(e.target.closest("button,[data-detail],input,textarea")) return;
-    var r=book.getBoundingClientRect();
-    if(currentLeaf===0){flipPage(1);return}
-    if(e.clientX>r.right-66&&e.clientY>r.bottom-66) flipPage(1);
-    else if(e.clientX<r.left+66&&e.clientY>r.bottom-66) flipPage(-1);
+    /* 翻頁全靠滑動：輕觸頁角不再翻頁 */
   }
   window.addEventListener("pointerup",function(e){endDrag(e,false)},{passive:true});
   window.addEventListener("pointercancel",function(e){endDrag(e,true)},{passive:true});
