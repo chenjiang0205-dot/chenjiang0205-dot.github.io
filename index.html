@@ -279,6 +279,95 @@ textarea.note:focus{border-color:var(--gold)}
   box-shadow:0 14px 34px rgba(16,14,11,.45)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- dynamic layer: gilt motion, still imperial ---------- */
+@keyframes cloudDrift{from{transform:translate(-3.5%,1%)}to{transform:translate(3.5%,-1.5%)}}
+@keyframes riseIn{from{opacity:.15;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sheenSweep{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes cartBounce{0%{transform:none}35%{transform:translateY(-7px) scale(1.14) rotate(-5deg)}65%{transform:translateY(2px) scale(.96)}100%{transform:none}}
+@keyframes badgePop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes qtyPop{0%{transform:scale(1.5);color:var(--seal)}100%{transform:scale(1)}}
+@keyframes sealFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-5px)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.4) rotate(-16deg)}55%{opacity:1;transform:scale(.94) rotate(-7deg)}75%{transform:scale(1.04) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes stampRing{from{opacity:.85;transform:scale(.72)}to{opacity:0;transform:scale(1.55)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-16px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+
+/* hero: drifting cloud pattern + gold dust canvas */
+.hero-card::before{content:"";position:absolute;inset:-12% -18%;z-index:0;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(ellipse 180px 44px at 12% 22%,transparent 58%,rgba(201,164,92,.20) 60%,transparent 66%),
+    radial-gradient(ellipse 240px 56px at 78% 12%,transparent 58%,rgba(201,164,92,.16) 60%,transparent 66%),
+    radial-gradient(ellipse 200px 48px at 58% 88%,transparent 58%,rgba(201,164,92,.18) 60%,transparent 66%),
+    radial-gradient(ellipse 150px 38px at 26% 76%,transparent 58%,rgba(201,164,92,.13) 60%,transparent 66%),
+    radial-gradient(ellipse 120px 30px at 92% 62%,transparent 58%,rgba(201,164,92,.15) 60%,transparent 66%);
+  animation:cloudDrift 26s ease-in-out infinite alternate;will-change:transform}
+#gold-dust{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-copy{animation:heroIn .8s cubic-bezier(.22,.8,.3,1) both}
+.hero-photo{animation:heroIn .8s .15s cubic-bezier(.22,.8,.3,1) both}
+.hero-photo .seal{animation:sealFloat 5s ease-in-out infinite}
+
+/* scroll reveal for cards / titles */
+.reveal{opacity:.15;transform:translateY(20px)}
+.reveal.in{animation:riseIn .62s cubic-bezier(.22,.8,.3,1) both;animation-delay:var(--d,0ms)}
+@media (hover:hover){
+  .dish{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+  .dish:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 40px rgba(42,37,29,.14)}
+  .dish .thumb{overflow:hidden}
+  .dish .thumb img{transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+  .dish:hover .thumb img{transform:scale(1.07)}
+  .daily-item{transition:transform .45s ease,box-shadow .45s ease,border-color .45s ease}
+  .chip:hover{color:var(--ink)}
+}
+
+/* daily recommendation carousel (spotlight on desktop, sliding on phone) */
+.daily-viewport{position:relative;overflow-x:auto;overflow-y:hidden;padding:6px 2px 16px;margin:-6px -2px -8px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.daily-viewport::-webkit-scrollbar{display:none}
+.daily-grid{display:flex}
+.daily-item{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.daily-item .d-photo img{transition:transform 4.2s ease}
+.daily-item.active{border-color:var(--gold);box-shadow:0 22px 44px rgba(176,141,79,.28)}
+.daily-item.active .d-photo img{transform:scale(1.08)}
+.daily-item.active .d-badge{background:linear-gradient(180deg,#c9a45c,#a9853f);color:#171410}
+.daily-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.daily-arrow{width:38px;height:38px;border:1px solid var(--gold);color:#8a6d33;font-size:17px;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:all .15s ease;background:var(--paper)}
+.daily-arrow:active{background:var(--ink);color:#e8cf96;transform:scale(.92)}
+.daily-dots{display:flex;gap:12px;align-items:center}
+.daily-dot{width:9px;height:9px;padding:0;background:var(--gold-soft);transform:rotate(45deg);transition:all .3s ease}
+.daily-dot.on{background:var(--gold);transform:rotate(45deg) scale(1.45);box-shadow:0 0 0 4px rgba(201,164,92,.22)}
+
+/* gold sheen sweeping across primary buttons */
+.add-daily,.big-btn,.cartbar .go,.search .s-btn{position:relative;overflow:hidden}
+.add-daily::after,.big-btn::after,.cartbar.has .go::after,.search .s-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+  background:linear-gradient(100deg,transparent,rgba(255,244,214,.55),transparent);
+  transform:translateX(-160%) skewX(-18deg);pointer-events:none}
+.add-daily::after{animation:sheenSweep 3.8s ease-in-out infinite}
+.cartbar.has .go::after{animation:sheenSweep 3.2s ease-in-out infinite}
+.big-btn::after{animation:sheenSweep 4.4s ease-in-out infinite}
+.add-daily:hover::after,.search .s-btn:hover::after{animation:sheenSweep .9s ease}
+
+/* fly-to-cart + cart bounce */
+.fly-img{position:fixed;z-index:80;pointer-events:none;object-fit:cover;
+  border:2px solid var(--gold-bright);box-shadow:0 16px 36px rgba(20,18,16,.45);will-change:transform,opacity}
+.cartbar.bounce .cart-icon{animation:cartBounce .55s cubic-bezier(.22,.8,.3,1)}
+.cartbar.bounce .cart-badge{animation:badgePop .55s ease}
+.qty .n.pop{display:inline-block;animation:qtyPop .35s ease}
+.toast.show{animation:toastIn .3s cubic-bezier(.22,.8,.3,1)}
+
+/* order-success imperial seal stamp */
+.stamp-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;opacity:0;transition:opacity .35s ease;background:rgba(16,14,11,.28)}
+.stamp-overlay.show{opacity:1}
+.stamp-seal{position:relative;width:176px;height:176px;background:var(--seal);color:#f8ead9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  font-family:"Noto Serif SC",serif;box-shadow:inset 0 0 0 2px rgba(248,234,217,.65),inset 0 0 0 9px var(--seal),inset 0 0 0 10px rgba(248,234,217,.4),0 26px 60px rgba(0,0,0,.45)}
+.stamp-seal span{font-size:34px;font-weight:900;letter-spacing:.18em;text-indent:.18em;line-height:1.25}
+.stamp-seal small{font-size:13px;font-weight:700;letter-spacing:.34em;text-indent:.34em;color:#f3d9c8}
+.stamp-overlay.show .stamp-seal{animation:stampIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.stamp-seal::after{content:"";position:absolute;inset:-6px;border:2px solid rgba(158,43,37,.75);opacity:0}
+.stamp-overlay.show .stamp-seal::after{animation:stampRing .8s .18s ease-out both}
+
 @media (min-width:721px){ .detail-photo{height:340px} }
 @media (max-width:720px){
   :root{--head-h:114px}
@@ -296,9 +385,10 @@ textarea.note:focus{border-color:var(--gold)}
   .dish .info{padding:13px 14px 14px}
   .dish h3{font-size:16px}
   .daily-grid{gap:11px}
-  .daily-item{padding:8px 8px 12px}
-  .daily-item h3{font-size:14.5px}
-  .daily-item .d-meta{display:none}
+  .daily-item{flex-basis:84%;padding:10px 10px 14px}
+  .daily-item h3{font-size:18px}
+  .daily-item .free{font-size:16px}
+  .daily-item .free small{display:inline}
   .add-btn{padding:6px 11px;font-size:12.5px;letter-spacing:.08em}
   .free{font-size:13.5px;letter-spacing:.18em}
   .free small{display:none}
@@ -316,7 +406,12 @@ textarea.note:focus{border-color:var(--gold)}
   .qty button{width:28px;height:28px}
   .hero-copy h2{font-size:30px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .daily-item.active .d-photo img{transform:none}
+  #gold-dust{display:none}
+}
 </style>
 </head>
 <body>
@@ -341,7 +436,8 @@ textarea.note:focus{border-color:var(--gold)}
 </header>
 
 <section class="hero wrap">
-  <div class="hero-card">
+  <div class="hero-card" id="hero-card">
+    <canvas id="gold-dust" aria-hidden="true"></canvas>
     <div class="hero-copy">
       <span class="kicker">御膳房 · 現點現做</span>
       <h2>江記御膳<br>恭請<em>皇后娘娘</em>用膳</h2>
@@ -366,7 +462,14 @@ textarea.note:focus{border-color:var(--gold)}
     <span class="rule"></span>
     <button class="add-daily" id="add-daily">一鍵加入三道</button>
   </div>
-  <div class="daily-grid" id="daily-grid"></div>
+  <div class="daily-viewport" id="daily-viewport">
+    <div class="daily-grid" id="daily-grid"></div>
+  </div>
+  <div class="daily-controls">
+    <button type="button" class="daily-arrow" id="daily-prev" aria-label="上一道推薦">‹</button>
+    <div class="daily-dots" id="daily-dots" role="tablist" aria-label="今日推薦輪播"></div>
+    <button type="button" class="daily-arrow" id="daily-next" aria-label="下一道推薦">›</button>
+  </div>
 </section>
 
 <div class="wrap">
@@ -452,7 +555,10 @@ textarea.note:focus{border-color:var(--gold)}
   </div>
 </section>
 
-<div class="toast" id="toast"></div>
+<div class="stamp-overlay" id="stamp-overlay" aria-hidden="true">
+  <div class="stamp-seal"><span>訂單已收</span><small>江大廚開火中</small></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 var DISHES=[
@@ -537,6 +643,68 @@ function spiceTxt(n){return n===0?"不辣":("辣度 "+"🌶".repeat(n))}
 function imgSrc(d){return d.img}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
   clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2200)}
+
+/* ---------- motion helpers (all respect prefers-reduced-motion) ---------- */
+var REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function bounceCart(){
+  if(REDUCED) return;
+  var bar=$("cartbar");
+  bar.classList.remove("bounce"); void bar.offsetWidth; bar.classList.add("bounce");
+  clearTimeout(bar._bh); bar._bh=setTimeout(function(){bar.classList.remove("bounce")},600);
+}
+function flyToCart(name,sourceEl,delay){
+  if(REDUCED||!sourceEl||!sourceEl.getBoundingClientRect||!document.body.animate){bounceCart();return}
+  var dish=DISHES.filter(function(d){return d.name===name})[0];
+  var card=sourceEl.closest?sourceEl.closest(".dish,.daily-item,.order-line"):null;
+  var fromEl=(card&&card.querySelector("img"))||document.querySelector(".sheet.show .detail-photo")||sourceEl;
+  var r=fromEl.getBoundingClientRect();
+  var cartEl=document.querySelector(".cart-icon");
+  if(!r.width||!cartEl){bounceCart();return}
+  var c=cartEl.getBoundingClientRect();
+  var img=document.createElement("img");
+  img.src=dish?dish.img:""; img.alt=""; img.className="fly-img";
+  var w=Math.min(r.width,150), h=w*(r.height/r.width||0.75);
+  img.style.left=(r.left+r.width/2-w/2)+"px"; img.style.top=(r.top+r.height/2-h/2)+"px";
+  img.style.width=w+"px"; img.style.height=h+"px"; img.style.borderRadius="10px";
+  document.body.appendChild(img);
+  var dx=(c.left+c.width/2)-(r.left+r.width/2), dy=(c.top+c.height/2)-(r.top+r.height/2);
+  var anim=img.animate([
+    {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1,borderRadius:"10px"},
+    {transform:"translate("+(dx*0.52)+"px,"+(dy*0.52-90)+"px) scale(.55) rotate(-4deg)",opacity:.95,offset:.55},
+    {transform:"translate("+dx+"px,"+dy+"px) scale(.14) rotate(6deg)",opacity:.8,borderRadius:"50%"}
+  ],{duration:780,delay:delay||0,easing:"cubic-bezier(.22,.8,.3,1)",fill:"forwards"});
+  anim.onfinish=function(){img.remove();bounceCart()};
+  setTimeout(function(){if(img.parentNode)img.remove()},2200);
+}
+var revealIO=null;
+function observeReveals(root,instant){
+  var els=(root||document).querySelectorAll(".dish,.daily-item,.cat-title,.merchant-card");
+  if(REDUCED||instant||!("IntersectionObserver" in window)){
+    els.forEach(function(el){el.classList.remove("reveal","in")}); return;
+  }
+  if(!revealIO){
+    revealIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el=en.target; revealIO.unobserve(el); el.classList.add("in");
+        var wait=700+(parseInt(el.style.getPropertyValue("--d"))||0);
+        setTimeout(function(){el.classList.remove("reveal","in");el.style.removeProperty("--d")},wait);
+      });
+    },{threshold:.06,rootMargin:"0px 0px -36px 0px"});
+  }
+  els.forEach(function(el,i){
+    el.classList.add("reveal");
+    el.style.setProperty("--d",((i%3)*80)+"ms");
+    revealIO.observe(el);
+  });
+}
+function showStamp(){
+  var ov=$("stamp-overlay");
+  ov.classList.remove("show"); void ov.offsetWidth;
+  ov.classList.add("show"); ov.setAttribute("aria-hidden","false");
+  clearTimeout(ov._h);
+  ov._h=setTimeout(function(){ov.classList.remove("show");ov.setAttribute("aria-hidden","true")},2100);
+}
 function qtyHtml(name){
   var q=cart[name]||0;
   if(!q) return '<button class="add-btn" data-add="'+name+'" aria-label="加入'+name+'">加入 ＋</button>';
@@ -568,9 +736,41 @@ function renderDaily(){
       +'</article>';
   }).join("");
   $("add-daily").onclick=function(){
-    dailyPicks.forEach(function(d){changeQty(d.name,1)});
+    var items=$("daily-grid").children;
+    dailyPicks.forEach(function(d,i){changeQty(d.name,1,items[i],i*160,true)});
     toast("今日推薦三道已加入購物車");
   };
+  $("daily-dots").innerHTML=dailyPicks.map(function(d,i){
+    return '<button type="button" class="daily-dot" data-daily-dot="'+i+'" aria-label="推薦：'+d.name+'"></button>';
+  }).join("");
+  setDaily(0);
+  observeReveals($("daily-grid"));
+  startDailyCarousel();
+}
+/* daily carousel: spotlight rotates on desktop, slides on phone */
+var dailyIdx=0,dailyTimer=null,dailyHoldUntil=0,dailyProgScrollUntil=0;
+function setDaily(i,scroll){
+  if(!dailyPicks.length) return;
+  dailyIdx=((i%dailyPicks.length)+dailyPicks.length)%dailyPicks.length;
+  var grid=$("daily-grid"), items=grid.children;
+  for(var k=0;k<items.length;k++) items[k].classList.toggle("active",k===dailyIdx);
+  var dots=$("daily-dots").children;
+  for(var j=0;j<dots.length;j++) dots[j].classList.toggle("on",j===dailyIdx);
+  if(scroll!==false&&window.innerWidth<=720&&items[dailyIdx]){
+    dailyProgScrollUntil=Date.now()+800;
+    $("daily-viewport").scrollTo({left:Math.max(0,items[dailyIdx].offsetLeft-2),
+      behavior:REDUCED?"auto":"smooth"});
+  }
+}
+function holdDaily(){dailyHoldUntil=Date.now()+9000}
+function startDailyCarousel(){
+  if(dailyTimer||REDUCED) return;
+  dailyTimer=setInterval(function(){
+    if(document.hidden||Date.now()<dailyHoldUntil) return;
+    if(document.body.classList.contains("searching")) return;
+    if($("mask").classList.contains("show")) return;
+    setDaily(dailyIdx+1);
+  },4200);
 }
 function visibleCats(){
   return CATS.slice(1).filter(function(c){
@@ -650,6 +850,7 @@ function renderMenu(){
   });
   $("menu").innerHTML=html;
   renderChips();
+  observeReveals($("menu"),!!keyword);
 }
 function cartItems(){return DISHES.filter(function(d){return cart[d.name]})}
 function cartTotal(){var t=0;cartItems().forEach(function(d){t+=cart[d.name]});return t}
@@ -664,16 +865,22 @@ function renderCartBar(){
   $("open-checkout").textContent=total?"去結帳":"先選菜";
 }
 function refreshQty(name){
-  document.querySelectorAll('[data-qty="'+name+'"]').forEach(function(el){el.innerHTML=qtyHtml(name)});
+  document.querySelectorAll('[data-qty="'+name+'"]').forEach(function(el){
+    el.innerHTML=qtyHtml(name);
+    var n=el.querySelector(".n"); if(n&&!REDUCED) n.classList.add("pop");
+  });
   var dq=$("detail-qty"); if(dq&&dq.dataset.name===name) dq.innerHTML=qtyHtml(name);
   renderCartBar(); renderChips();
   if($("checkout-sheet").classList.contains("show")) renderCheckout();
 }
-function changeQty(name,delta){
+function changeQty(name,delta,sourceEl,delay,silent){
   var q=(cart[name]||0)+delta;
   if(q<=0) delete cart[name]; else cart[name]=Math.min(q,9);
   refreshQty(name);
-  if(delta>0&&(cart[name]===1)) toast("已加入「"+name+"」");
+  if(delta>0){
+    flyToCart(name,sourceEl,delay);
+    if(!silent&&cart[name]===1) toast("已加入「"+name+"」");
+  }
 }
 
 /* sheets */
@@ -760,7 +967,7 @@ function sendOrder(){
     });
   }).then(function(){
     lastSentSig=orderSig();
-    toast("訂單已發給江大廚");
+    showStamp();
   }).catch(function(){
     toast("發送失敗，請複製訂單發微信給江大廚");
   }).then(function(){
@@ -801,7 +1008,7 @@ document.addEventListener("click",function(e){
   if(!t) return;
   if(t.dataset.search){applySearch(t.dataset.search,true);return}
   if(t.dataset.clearSearch){applySearch("",true);return}
-  if(t.dataset.add) changeQty(t.dataset.add,1);
+  if(t.dataset.add) changeQty(t.dataset.add,1,t);
   else if(t.dataset.dec) changeQty(t.dataset.dec,-1);
   else if(t.dataset.detail) openDetail(t.dataset.detail);
   else if(t.dataset.cat){
@@ -869,7 +1076,90 @@ window.addEventListener("scroll",function(){
   });
 },{passive:true});
 
+/* daily carousel controls: arrows, dots, swipe, hover pause */
+$("daily-prev").onclick=function(){holdDaily();setDaily(dailyIdx-1)};
+$("daily-next").onclick=function(){holdDaily();setDaily(dailyIdx+1)};
+$("daily-dots").addEventListener("click",function(e){
+  var b=e.target.closest("[data-daily-dot]"); if(!b) return;
+  holdDaily(); setDaily(parseInt(b.dataset.dailyDot,10));
+});
+(function(){
+  var vp=$("daily-viewport"),scrollTick=false;
+  vp.addEventListener("pointerenter",holdDaily);
+  vp.addEventListener("focusin",holdDaily);
+  vp.addEventListener("touchstart",holdDaily,{passive:true});
+  vp.addEventListener("scroll",function(){
+    if(scrollTick||Date.now()<dailyProgScrollUntil) return; scrollTick=true;
+    requestAnimationFrame(function(){
+      scrollTick=false;
+      var items=$("daily-grid").children,best=0,bestDist=1e9;
+      for(var i=0;i<items.length;i++){
+        var dist=Math.abs(items[i].offsetLeft-2-vp.scrollLeft);
+        if(dist<bestDist){bestDist=dist;best=i}
+      }
+      if(best!==dailyIdx) setDaily(best,false);
+    });
+  },{passive:true});
+  var rzTick=false;
+  window.addEventListener("resize",function(){
+    if(rzTick) return; rzTick=true;
+    requestAnimationFrame(function(){rzTick=false;setDaily(dailyIdx)});
+  });
+})();
+
+/* hero gold dust: light canvas, pauses off-screen */
+(function(){
+  if(REDUCED) return;
+  var canvas=$("gold-dust"),card=$("hero-card");
+  if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext("2d"),W=0,H=0,parts=[],running=false,raf=null;
+  function resize(){
+    var r=card.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=r.width; H=r.height;
+    canvas.width=W*dpr; canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<560?26:46;
+    parts=[];
+    for(var i=0;i<n;i++) parts.push({
+      x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.7,
+      vy:-(.12+Math.random()*.35),ph:Math.random()*Math.PI*2,sp:.4+Math.random()*.9
+    });
+  }
+  function frame(t){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.y+=p.vy; p.x+=Math.sin(t/1400*p.sp+p.ph)*.25;
+      if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+      if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
+      var tw=.35+.65*Math.abs(Math.sin(t/900*p.sp+p.ph));
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(232,207,150,"+(.55*tw).toFixed(3)+")";
+      ctx.fill();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function setRunning(on){
+    if(on===running) return; running=on;
+    if(on) raf=requestAnimationFrame(frame);
+    else if(raf) cancelAnimationFrame(raf);
+  }
+  resize();
+  window.addEventListener("resize",resize);
+  document.addEventListener("visibilitychange",function(){setRunning(!document.hidden&&heroVisible)});
+  var heroVisible=true;
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      heroVisible=en[0].isIntersecting;
+      setRunning(heroVisible&&!document.hidden);
+    },{threshold:.05}).observe(card);
+  }else setRunning(true);
+})();
+
 renderDaily(); renderMenu(); renderCartBar();
+observeReveals(document.querySelector(".merchant"));
 </script>
 </body>
 </html>
