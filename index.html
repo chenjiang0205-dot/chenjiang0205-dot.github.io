@@ -125,6 +125,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   background:linear-gradient(180deg,#241e16,#14110d);color:#e8cf96;border:1px solid var(--gold2);
   box-shadow:0 14px 32px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
 .cart-fab:active{transform:scale(.93)}
+.cart-fab .icon-return{display:none}
+.cart-fab.is-return{background:linear-gradient(180deg,#d9ba7c,#b08d4f);color:#171410;border-color:#e8cf96}
+.cart-fab.is-return .icon-cart{display:none}
+.cart-fab.is-return .icon-return{display:block}
 .cart-badge{position:absolute;top:-5px;right:-5px;min-width:23px;height:23px;padding:0 6px;border-radius:999px;
   background:var(--seal);color:#fff;font-size:12.5px;font-weight:900;display:none;align-items:center;justify-content:center;
   border:2px solid #f4eddc}
@@ -192,6 +196,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .wish-cta:active{transform:scale(.98)}
 
 /* order */
+.order-return{flex:none;display:flex;align-items:center;gap:14px;width:calc(100% - 8px);margin:16px 4px 0;
+  padding:12px 18px;min-height:54px;text-align:left;position:relative;z-index:1;
+  background:linear-gradient(180deg,#241e16,#14110d);color:#e8cf96;border:1px solid var(--gold);
+  box-shadow:0 12px 26px rgba(90,68,30,.2)}
+.order-return:active{transform:scale(.98)}
+.order-return b{flex:none;font-family:"Noto Serif SC",serif;font-size:17px;font-weight:900;letter-spacing:.24em;line-height:1.4}
+.order-return small{margin-left:auto;text-align:right;font-size:12.5px;letter-spacing:.06em;color:#cbbd97;line-height:1.65}
+.is-order .page-scroll{padding-top:14px}
 .order-line{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid rgba(227,214,184,.8)}
 .order-line img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-soft)}
 .order-line .name{flex:1;min-width:0;font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;letter-spacing:.05em;line-height:1.45}
@@ -409,7 +421,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 </main>
 
 <button type="button" class="cart-fab" id="open-checkout" aria-label="翻到訂單頁，還沒選菜">
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
+  <svg class="icon-cart" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
+  <svg class="icon-return" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg>
   <span class="cart-badge" id="cart-badge">0</span>
 </button>
 
@@ -437,6 +450,7 @@ var cart={}, whenSel="", noteTags={}, orderNote="", keyword="";
 var customDishes=[], customSeq=0, editingCustomId=null, customDraftName="", customDraftNote="";
 var wishFocusAt=0;
 var leaves=[], menuPages=[], current=0, sending=false, lastSentSig="";
+var orderReturnIdx=null, renderedIdx=null; /* page to flip back to from the order page */
 var dailyPicks=[], dailyRoles=[], dailyDateStr="";
 
 function $(id){return document.getElementById(id)}
@@ -509,11 +523,25 @@ function qtyHtml(name){
   return '<div class="stepper"><button type="button" data-dec="'+esc(name)+'" aria-label="減少'+esc(name)+'">−</button>'
     +'<b>'+q+'</b><button type="button" data-add="'+esc(name)+'" aria-label="再加一份'+esc(name)+'">+</button></div>';
 }
+function orderReturnTarget(){
+  var orderIdx=leafIndexOfType("order");
+  if(orderReturnIdx!=null&&orderReturnIdx!==orderIdx
+     &&orderReturnIdx>=0&&orderReturnIdx<leaves.length)return orderReturnIdx;
+  return leafIndexOfType("daily");
+}
+function orderReturnLabel(){
+  var i=orderReturnTarget();
+  return "第"+cnNum(i+1)+"頁 · "+leafLabel(leaves[i]);
+}
 function renderBadge(){
-  var n=cartTotal(),b=$("cart-badge"),mb=$("menu-cart-badge");
+  var n=cartTotal(),b=$("cart-badge"),mb=$("menu-cart-badge"),fab=$("open-checkout");
   b.textContent=n;b.classList.toggle("show",n>0);
   mb.textContent=n;mb.classList.toggle("show",n>0);
-  $("open-checkout").setAttribute("aria-label",n?"翻到訂單頁，已選"+n+"道菜":"翻到訂單頁，還沒選菜");
+  var onOrder=leaves.length&&leaves[current]&&leaves[current].type==="order";
+  fab.classList.toggle("is-return",!!onOrder);
+  fab.setAttribute("aria-label",onOrder
+    ?"返回原頁面（"+orderReturnLabel()+"）"+(n?"，已選"+n+"道菜":"")
+    :(n?"翻到訂單頁，已選"+n+"道菜":"翻到訂單頁，還沒選菜"));
 }
 function changeQty(name,delta){
   var q=(cart[name]||0)+delta;
@@ -690,6 +718,8 @@ function orderHtml(idx){
     +'<button type="button" class="clear-btn" data-action="clear">清空重選</button></div>';
   }
   return headHtml("訂單頁",hasOrder()?("已選 "+cartTotal()+" 道 · 確認後送給江大廚"):"選好的菜都在這一頁",idx)
+    +'<button type="button" class="order-return" data-return-order="1" aria-label="返回原頁面（'+orderReturnLabel()+'）">'
+    +'<b>‹ 返回原頁面</b><small>回到'+orderReturnLabel()+'<br>或再點右下角購物車</small></button>'
     +'<div class="page-scroll">'+body+'</div>'+footHtml(idx);
 }
 function backHtml(idx){
@@ -721,7 +751,7 @@ var reduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motio
 var preloadedImgs={};
 
 function pageClass(leaf){
-  return "page"+(leaf.type==="cover"?" is-cover":leaf.type==="back"?" is-back":leaf.type==="daily"?" is-daily":"");
+  return "page"+(leaf.type==="cover"?" is-cover":leaf.type==="back"?" is-back":leaf.type==="daily"?" is-daily":leaf.type==="order"?" is-order":"");
 }
 function makePage(idx,neighbor){
   var leaf=leaves[idx], el=document.createElement("section");
@@ -779,6 +809,10 @@ function renderCurrent(dir){
     cancelFlipFrame(); flip=null; dragState=null;
     book.classList.remove("is-flipping","is-dragging");
   }
+  if(leaves[current]&&leaves[current].type==="order"&&renderedIdx!=null
+     &&renderedIdx!==current&&leaves[renderedIdx]&&leaves[renderedIdx].type!=="order")
+    orderReturnIdx=renderedIdx;
+  renderedIdx=current;
   book.innerHTML="";
   book.appendChild(makePage(current,false));
   var input=$("search-input");
@@ -807,10 +841,14 @@ function renderCurrent(dir){
     var t=document.querySelector("[data-order-text]");if(t)t.textContent=orderText();
   });
   renderMenuCats();
+  renderBadge();
   preloadAround();
 }
 
 function startFlip(dir,targetIdx,keepCurrentEl){
+  if(targetIdx!=null&&leaves[targetIdx]&&leaves[targetIdx].type==="order"
+     &&leaves[current]&&leaves[current].type!=="order")
+    orderReturnIdx=current;
   var book=$("book"), W=book.clientWidth;
   var curEl=keepCurrentEl||book.querySelector(".page");
   var scrolls=captureScroll(curEl);
@@ -915,6 +953,7 @@ function goTo(idx){
   if(dragState&&dragState.locked)return;
   if(idx===current&&!flip)return;
   if(flip){finishFlipInstant();if(idx===current)return}
+  if(leaves[idx].type==="order"&&leaves[current].type!=="order")orderReturnIdx=current;
   if(reduceMotion){current=idx;renderCurrent(0);return}
   var dir=idx>current?1:-1;
   startFlip(dir,idx);
@@ -923,6 +962,22 @@ function goTo(idx){
 function goToType(t){goTo(leafIndexOfType(t))}
 function goToCat(cat){
   for(var i=0;i<leaves.length;i++)if(leaves[i].type==="dish"&&leaves[i].cat===cat){goTo(i);return}
+}
+/* cart toggle: open the order page remembering where we came from,
+   tap again (or the return bar) to flip straight back to that page */
+function returnFromOrder(){
+  var orderIdx=leafIndexOfType("order"), target;
+  if(flip&&flip.willCommit&&flip.target===orderIdx&&current!==orderIdx)target=current;
+  else target=orderReturnTarget();
+  closeDetail();closeMenu();
+  goTo(target);
+}
+function toggleOrder(){
+  var orderIdx=leafIndexOfType("order");
+  var effective=(flip&&flip.willCommit&&flip.target!=null)?flip.target:current;
+  closeDetail();
+  if(effective===orderIdx)returnFromOrder();
+  else goTo(orderIdx);
 }
 
 function attachFlipGestures(){
@@ -1153,6 +1208,7 @@ document.addEventListener("click",function(e){
     closeMenu();goToType("custom");
     toast("已把「"+customDraftName+"」填進許願頁");
     return}
+  if(el=hit("[data-return-order]")){returnFromOrder();return}
   if(el=hit("[data-goto-page]")){if(!el.disabled)goTo(parseInt(el.getAttribute("data-goto-page"),10));return}
   if(el=hit("[data-goto-type]")){closeMenu();goToType(el.getAttribute("data-goto-type"));return}
   if(el=hit("[data-open-menu]")){openMenu();return}
@@ -1183,7 +1239,7 @@ $("menu-btn").addEventListener("click",openMenu);
 $("menu-close").addEventListener("click",closeMenu);
 $("menu-mask").addEventListener("click",closeMenu);
 $("menu-all").addEventListener("click",function(){closeMenu();goToCat(CATS[0])});
-$("open-checkout").addEventListener("click",function(){closeDetail();goToType("order")});
+$("open-checkout").addEventListener("click",toggleOrder);
 $("mask").addEventListener("click",closeDetail);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeMenu();closeDetail();return}
