@@ -184,6 +184,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .result-list .dish h3{font-size:23px}
 .empty{padding:52px 20px;text-align:center;color:var(--sub);line-height:2.1;font-size:14.5px}
 .empty .serif{display:block;font-size:21px;font-weight:900;letter-spacing:.24em;color:var(--text);margin-bottom:8px}
+.wish-cta{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;margin-top:24px;
+  padding:19px 16px;min-height:76px;background:linear-gradient(180deg,#241e16,#14110d);
+  color:#e8cf96;border:1px solid var(--gold);box-shadow:0 14px 30px rgba(90,68,30,.22)}
+.wish-cta b{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;letter-spacing:.3em;text-indent:.3em;line-height:1.4}
+.wish-cta small{font-size:13px;letter-spacing:.06em;color:#cbbd97;line-height:1.7;word-break:break-all}
+.wish-cta:active{transform:scale(.98)}
 
 /* order */
 .order-line{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid rgba(227,214,184,.8)}
@@ -390,7 +396,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <button type="button" data-goto-type="cover">封面</button>
     <button type="button" data-goto-type="daily">今日推薦</button>
     <button type="button" data-goto-type="search">搜尋菜品</button>
-    <button type="button" data-goto-type="custom">自選菜品</button>
+    <button type="button" data-goto-type="custom">許願頁</button>
     <button type="button" data-goto-type="order">訂單頁<span class="menu-cart-badge" id="menu-cart-badge"></span></button>
   </div>
   <div class="menu-sec">菜品分類</div>
@@ -429,6 +435,7 @@ var PER_PAGE=3;
 
 var cart={}, whenSel="", noteTags={}, orderNote="", keyword="";
 var customDishes=[], customSeq=0, editingCustomId=null, customDraftName="", customDraftNote="";
+var wishFocusAt=0;
 var leaves=[], menuPages=[], current=0, sending=false, lastSentSig="";
 var dailyPicks=[], dailyRoles=[], dailyDateStr="";
 
@@ -483,7 +490,7 @@ function leafLabel(leaf){
   if(leaf.type==="daily")return"今日推薦";
   if(leaf.type==="search")return"搜尋菜品";
   if(leaf.type==="dish")return CAT_TW[leaf.cat];
-  if(leaf.type==="custom")return"自選菜品";
+  if(leaf.type==="custom")return"許願頁";
   if(leaf.type==="order")return"訂單頁";
   return"封底";
 }
@@ -593,8 +600,9 @@ function searchBodyHtml(){
       return '<button type="button" data-hot="'+t+'">'+t+'</button>'}).join("")+'</div>'
       +'<p class="result-note">輸入菜名、食材或分類都能找，繁簡字都可以。<br>也可以點右上角目錄，按分類一頁一頁翻。</p>';
   }else if(!res.length){
-    body='<div class="empty"><span class="serif">沒找到「'+esc(keyword)+'」</span>菜單上沒有也沒關係，翻到自選頁寫下來，江大廚照做。<br>'
-      +'<button type="button" class="page-nav" data-goto-type="custom" style="margin-top:18px">去自選頁寫下它 ›</button></div>';
+    body='<div class="empty"><span class="serif">沒找到「'+esc(keyword)+'」</span>菜單上沒有也沒關係，去許願頁寫下來，江大廚照做。'
+      +'<button type="button" class="wish-cta" data-wish-from-search="1" aria-label="去許願頁，並預填搜尋詞">'
+      +'<b>去許願頁寫下它 ›</b><small>已幫你填好「'+esc(keyword.trim().slice(0,30))+'」，點一下直達</small></button></div>';
   }else{
     body='<p class="result-note">找到 '+res.length+' 道，點 + 直接加入訂單。</p>'
       +'<div class="result-list">'+res.map(function(d){return dishHtml(d,"")}).join("")+'</div>';
@@ -613,19 +621,19 @@ function customHtml(idx){
   var editing=customDishes.filter(function(c){return c.id===editingCustomId})[0];
   var list="";
   if(!customDishes.length){
-    list='<div class="custom-empty">還沒寫下想吃的菜。<br>菜單上沒有的，也可以寫在這裡。</div>';
+    list='<div class="custom-empty">還沒許下想吃的菜。<br>菜單上沒有的，也可以寫在這裡。</div>';
   }else{
-    list='<div class="custom-sec">已寫下 '+customDishes.length+' 道 · 會一起送進訂單</div>'
+    list='<div class="custom-sec">已許願 '+customDishes.length+' 道 · 會一起送進訂單</div>'
       +customDishes.map(function(c){
-        return '<div class="custom-line"><div class="custom-seal" aria-hidden="true">自選</div>'
+        return '<div class="custom-line"><div class="custom-seal" aria-hidden="true">許願</div>'
           +'<div class="custom-info"><div class="name">'+esc(c.name)+'</div>'
-          +'<small>自選菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
+          +'<small>許願菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
           +'<div class="custom-tools">'+customQtyHtml(c)
           +'<div class="row"><button type="button" class="tool" data-custom-edit="'+c.id+'">修改</button>'
           +'<button type="button" class="tool del" data-custom-del="'+c.id+'">刪除</button></div></div></div>';
       }).join("");
   }
-  return headHtml("自選菜品","皇后想吃什麼，就寫什麼",idx)
+  return headHtml("許願頁","皇后想吃什麼，許個願就好",idx)
     +'<div class="custom-wrap"><div class="custom-form">'
     +'<label for="custom-name">想吃的菜</label>'
     +'<input id="custom-name" type="text" maxlength="30" placeholder="例如：酸菜魚、壽司、麻辣燙" value="'+esc(customDraftName)+'" autocomplete="off">'
@@ -642,7 +650,7 @@ function orderText(){
   var lines=["【江记 · 点菜订单】"];
   items.forEach(function(d,i){lines.push((i+1)+". "+d.name+" ×"+cart[d.name])});
   customDishes.forEach(function(c,i){
-    lines.push((items.length+i+1)+". 【自选】"+c.name+" ×"+c.qty+(c.note?"（"+c.note+"）":""));
+    lines.push((items.length+i+1)+". 【许愿】"+c.name+" ×"+c.qty+(c.note?"（"+c.note+"）":""));
   });
   if(whenSel)lines.push("什么时候吃："+whenSel);
   var tags=Object.keys(noteTags).filter(function(t){return noteTags[t]});
@@ -654,9 +662,9 @@ function orderText(){
 function orderHtml(idx){
   var items=cartItems(), body="";
   if(!hasOrder()){
-    body='<div class="empty"><span class="serif">購物車還是空的</span>翻回菜單挑幾道喜歡的，或到自選頁寫下想吃的菜。<br>'
+    body='<div class="empty"><span class="serif">購物車還是空的</span>翻回菜單挑幾道喜歡的，或到許願頁寫下想吃的菜。<br>'
       +'<button type="button" class="page-nav" data-goto-type="daily" style="margin:18px 6px 0">去看今日推薦 ›</button>'
-      +'<button type="button" class="page-nav" data-goto-type="custom" style="margin:18px 6px 0">自選菜品 ›</button></div>';
+      +'<button type="button" class="page-nav" data-goto-type="custom" style="margin:18px 6px 0">許願頁 ›</button></div>';
   }else{
     body=items.map(function(d){
       return '<div class="order-line"><img src="'+d.img+'" alt="'+esc(d.name)+'">'
@@ -664,8 +672,8 @@ function orderHtml(idx){
         +'<div data-qty="'+esc(d.name)+'">'+qtyHtml(d.name)+'</div></div>';
     }).join("")
     +customDishes.map(function(c){
-      return '<div class="order-line"><div class="order-custom-badge" aria-hidden="true">自選</div>'
-        +'<div class="name">'+esc(c.name)+'<small>自選菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
+      return '<div class="order-line"><div class="order-custom-badge" aria-hidden="true">許願</div>'
+        +'<div class="name">'+esc(c.name)+'<small>許願菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
         +'<div>'+customQtyHtml(c)+'</div></div>';
     }).join("")
     +'<div class="order-sec">什麼時候吃</div><div class="chip-row">'
@@ -782,6 +790,10 @@ function renderCurrent(dir){
     });
   }
   var cName=$("custom-name"),cNote=$("custom-note");
+  if(cName&&wishFocusAt&&Date.now()-wishFocusAt<2500){
+    wishFocusAt=0;
+    setTimeout(function(){var n=$("custom-name");if(n){n.focus();n.select()}},60);
+  }
   if(cName&&cNote){
     cName.addEventListener("input",function(){customDraftName=cName.value});
     cNote.addEventListener("input",function(){customDraftNote=cNote.value});
@@ -1013,7 +1025,7 @@ function saveCustom(){
     var dup=customDishes.filter(function(c){return c.name===name})[0];
     if(dup){dup.qty+=1;if(note)dup.note=note;toast(name+" 已在訂單裡，再加一份")}
     else{customDishes.push({id:++customSeq,name:name,note:note,qty:1});
-      toast("自選菜已寫進訂單："+name)}
+      toast("許願菜已寫進訂單："+name)}
     var fab=$("open-checkout");fab.classList.remove("bounce");void fab.offsetWidth;fab.classList.add("bounce");
   }
   customDraftName="";customDraftNote="";
@@ -1133,6 +1145,14 @@ document.addEventListener("click",function(e){
   if(el=hit("[data-add-daily]")){
     dailyPicks.forEach(function(d){cart[d.name]=(cart[d.name]||0)+1});
     renderBadge();renderCurrent(0);toast("今日推薦三道已加入訂單");return}
+  if(el=hit("[data-wish-from-search]")){
+    if(editingCustomId!==null)customDraftNote="";
+    editingCustomId=null;
+    customDraftName=keyword.trim().slice(0,30);
+    wishFocusAt=Date.now();
+    closeMenu();goToType("custom");
+    toast("已把「"+customDraftName+"」填進許願頁");
+    return}
   if(el=hit("[data-goto-page]")){if(!el.disabled)goTo(parseInt(el.getAttribute("data-goto-page"),10));return}
   if(el=hit("[data-goto-type]")){closeMenu();goToType(el.getAttribute("data-goto-type"));return}
   if(el=hit("[data-open-menu]")){openMenu();return}
