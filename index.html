@@ -269,6 +269,61 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .stamp-seal span{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;letter-spacing:.2em;text-indent:.2em}
 .stamp-seal small{font-size:14px;letter-spacing:.3em;text-indent:.3em;opacity:.92}
 
+
+/* ===== daily: extra breathing room ===== */
+.is-daily .page-head h2{font-size:30px}
+.is-daily .page-head p{white-space:nowrap}
+.is-daily .dish-list{padding:2px 4px 0}
+.is-daily .dish{padding:18px 4px;gap:16px}
+.is-daily .dish-photo{width:clamp(90px,11.2dvh,100px);height:clamp(90px,11.2dvh,100px)}
+.is-daily .add-btn{width:48px;height:48px;font-size:26px}
+.is-daily .dish-act{min-width:48px}
+.is-daily .dish .desc{font-size:14px}
+.is-daily .dish h3{font-size:24px}
+.is-daily .dish .desc{margin-top:8px}
+.is-daily .dish-meta{margin-top:9px}
+.is-daily .daily-add{margin:10px 4px 0;padding:14px;min-height:52px}
+
+/* ===== custom dish page ===== */
+.custom-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 4px 0;position:relative;z-index:1}
+.custom-form{flex:none;border:1px solid var(--gold);background:#fff;padding:18px;
+  box-shadow:0 10px 26px rgba(90,68,30,.12)}
+.custom-form label{display:block;font-family:"Noto Serif SC",serif;font-weight:900;letter-spacing:.24em;
+  font-size:14px;color:#8a6d33;margin-bottom:9px}
+.custom-form label:not(:first-child){margin-top:16px}
+.custom-form input{width:100%;border:1px solid var(--gold-soft);background:var(--paper);
+  padding:13px 15px;font-size:16px;min-height:50px;outline:0}
+.custom-form input:focus{border-color:var(--gold)}
+.custom-form input::placeholder{color:var(--faint)}
+.custom-add{width:100%;margin-top:18px;font-family:"Noto Serif SC",serif;font-size:16px;font-weight:900;
+  letter-spacing:.3em;text-indent:.3em;background:var(--ink);color:#e8cf96;border:1px solid var(--gold);
+  padding:15px;min-height:54px}
+.custom-add:active{transform:scale(.98)}
+.custom-cancel{display:block;margin:6px auto 0;color:var(--faint);font-size:13.5px;letter-spacing:.16em;
+  padding:9px 16px;min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.custom-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:8px 0 18px;scrollbar-width:none}
+.custom-list::-webkit-scrollbar{display:none}
+.custom-sec{margin:20px 2px 4px;font-family:"Noto Serif SC",serif;font-size:16px;font-weight:900;letter-spacing:.3em}
+.custom-empty{padding:34px 18px;text-align:center;color:var(--sub);line-height:2;font-size:14.5px}
+.custom-line{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid rgba(227,214,184,.85)}
+.custom-seal{flex:none;width:52px;height:52px;border-radius:50%;background:var(--seal);color:#f8ead9;
+  display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;
+  font-size:19px;font-weight:900;letter-spacing:.06em;box-shadow:inset 0 0 0 2px rgba(248,234,217,.55)}
+.custom-info{flex:1;min-width:0}
+.custom-info .name{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:900;letter-spacing:.05em;line-height:1.45;word-break:break-word}
+.custom-info small{display:block;font-size:12.5px;color:var(--faint);margin-top:3px;letter-spacing:.06em;line-height:1.6;word-break:break-word}
+.custom-tools{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.custom-tools .row{display:flex;gap:4px}
+.custom-tools .tool{color:#8a6d33;font-size:13px;letter-spacing:.14em;padding:6px 8px;min-height:34px;
+  text-decoration:underline;text-underline-offset:3px}
+.custom-tools .tool.del{color:var(--seal)}
+.order-line .stepper button,.custom-line .stepper button{width:34px;height:34px}
+.order-line .stepper b,.custom-line .stepper b{min-width:20px}
+.order-custom-badge{flex:none;width:64px;height:64px;border-radius:50%;background:var(--seal);color:#f8ead9;
+  display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;
+  font-size:22px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(248,234,217,.55)}
+
 /* small phones: shrink photo, keep names whole */
 @media (max-width:430px){
   .page{padding:22px 18px 0}
@@ -280,11 +335,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   .cover-title{font-size:44px}
   .cover-links{margin-right:68px}
   .cover-links button{padding:11px 15px}
-  .page-foot{padding-right:64px}
-  .page-nav{padding:10px 12px}
+  .page-foot{padding-right:62px;gap:7px}
+  .page-nav{padding:10px 9px;font-size:13.5px;letter-spacing:.1em}
+  .page-foot-mid{font-size:10.5px;letter-spacing:.04em}
+  .page-foot-mid b{font-size:12.5px;letter-spacing:.08em}
 }
 @media (max-height:640px){
   .dish-photo{width:92px;height:92px}
+  .is-daily .dish-photo{width:84px;height:84px}
+  .is-daily .dish{padding:12px 6px}
   .dish h3{font-size:22px}
   .dish .desc{margin-top:4px;line-height:1.6}
   .dish-meta{margin-top:6px}
@@ -318,6 +377,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <button type="button" data-goto-type="cover">封面</button>
     <button type="button" data-goto-type="daily">今日推薦</button>
     <button type="button" data-goto-type="search">搜尋菜品</button>
+    <button type="button" data-goto-type="custom">自選菜品</button>
     <button type="button" data-goto-type="order">訂單頁<span class="menu-cart-badge" id="menu-cart-badge"></span></button>
   </div>
   <div class="menu-sec">菜品分類</div>
@@ -355,6 +415,7 @@ var ORDER_KEY="23fe0811-82ce-482e-905a-08b5f8af5718";
 var PER_PAGE=3;
 
 var cart={}, whenSel="", noteTags={}, orderNote="", keyword="";
+var customDishes=[], customSeq=0, editingCustomId=null, customDraftName="", customDraftNote="";
 var leaves=[], menuPages=[], current=0, sending=false, lastSentSig="";
 var dailyPicks=[], dailyRoles=[], dailyDateStr="";
 
@@ -401,7 +462,7 @@ function buildLeaves(){
   });
   leaves=[{type:"cover"},{type:"daily"},{type:"search"}];
   menuPages.forEach(function(pg,i){leaves.push({type:"dish",page:i,cat:pg.cat,catPage:pg.catPage})});
-  leaves.push({type:"order"},{type:"back"});
+  leaves.push({type:"custom"},{type:"order"},{type:"back"});
 }
 function leafIndexOfType(t){for(var i=0;i<leaves.length;i++)if(leaves[i].type===t)return i;return 0}
 function leafLabel(leaf){
@@ -409,13 +470,19 @@ function leafLabel(leaf){
   if(leaf.type==="daily")return"今日推薦";
   if(leaf.type==="search")return"搜尋菜品";
   if(leaf.type==="dish")return CAT_TW[leaf.cat];
+  if(leaf.type==="custom")return"自選菜品";
   if(leaf.type==="order")return"訂單頁";
   return"封底";
 }
 
 /* ---------- cart ---------- */
 function cartItems(){return DISHES.filter(function(d){return cart[d.name]>0})}
-function cartTotal(){return cartItems().reduce(function(n,d){return n+cart[d.name]},0)}
+function cartTotal(){return cartItems().reduce(function(n,d){return n+cart[d.name]},0)
+  +customDishes.reduce(function(n,c){return n+c.qty},0)}
+function hasOrder(){return cartItems().length>0||customDishes.length>0}
+function customQtyHtml(c){
+  return '<div class="stepper"><button type="button" data-custom-dec="'+c.id+'" aria-label="減少'+esc(c.name)+'">−</button>'
+    +'<b>'+c.qty+'</b><button type="button" data-custom-inc="'+c.id+'" aria-label="再加一份'+esc(c.name)+'">+</button></div>'}
 function qtyHtml(name){
   var q=cart[name]||0;
   if(!q)return '<button type="button" class="add-btn" data-add="'+esc(name)+'" aria-label="加入'+esc(name)+'">+</button>';
@@ -480,7 +547,7 @@ function coverHtml(idx){
     +'<button type="button" data-goto-type="search">搜尋菜品</button></div></div>';
 }
 function dailyHtml(idx){
-  return headHtml("今日推薦",dailyDateStr+" · 左右滑動翻頁",idx)
+  return headHtml("今日推薦",dailyDateStr,idx)
     +'<div class="dish-list">'+dailyPicks.map(function(d,i){return dishHtml(d,dailyRoles[i])}).join("")+'</div>'
     +'<button type="button" class="daily-add" data-add-daily="1">三道全加入訂單</button>'
     +footHtml(idx);
@@ -513,7 +580,8 @@ function searchBodyHtml(){
       return '<button type="button" data-hot="'+t+'">'+t+'</button>'}).join("")+'</div>'
       +'<p class="result-note">輸入菜名、食材或分類都能找，繁簡字都可以。<br>也可以點右上角目錄，按分類一頁一頁翻。</p>';
   }else if(!res.length){
-    body='<div class="empty"><span class="serif">沒找到「'+esc(keyword)+'」</span>換個關鍵字試試，或點目錄按分類翻菜單。</div>';
+    body='<div class="empty"><span class="serif">沒找到「'+esc(keyword)+'」</span>菜單上沒有也沒關係，翻到自選頁寫下來，江大廚照做。<br>'
+      +'<button type="button" class="page-nav" data-goto-type="custom" style="margin-top:18px">去自選頁寫下它 ›</button></div>';
   }else{
     body='<p class="result-note">找到 '+res.length+' 道，點 + 直接加入訂單。</p>'
       +'<div class="result-list">'+res.map(function(d){return dishHtml(d,"")}).join("")+'</div>';
@@ -528,11 +596,41 @@ function searchHtml(idx){
     +'<button type="button" class="s-clear" data-clear-search="1" aria-label="清除搜尋">✕</button></div>'
     +'<div id="search-body">'+searchBodyHtml()+'</div></div>'+footHtml(idx);
 }
+function customHtml(idx){
+  var editing=customDishes.filter(function(c){return c.id===editingCustomId})[0];
+  var list="";
+  if(!customDishes.length){
+    list='<div class="custom-empty">還沒寫下想吃的菜。<br>菜單上沒有的，也可以寫在這裡。</div>';
+  }else{
+    list='<div class="custom-sec">已寫下 '+customDishes.length+' 道 · 會一起送進訂單</div>'
+      +customDishes.map(function(c){
+        return '<div class="custom-line"><div class="custom-seal" aria-hidden="true">自選</div>'
+          +'<div class="custom-info"><div class="name">'+esc(c.name)+'</div>'
+          +'<small>自選菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
+          +'<div class="custom-tools">'+customQtyHtml(c)
+          +'<div class="row"><button type="button" class="tool" data-custom-edit="'+c.id+'">修改</button>'
+          +'<button type="button" class="tool del" data-custom-del="'+c.id+'">刪除</button></div></div></div>';
+      }).join("");
+  }
+  return headHtml("自選菜品","皇后想吃什麼，就寫什麼",idx)
+    +'<div class="custom-wrap"><div class="custom-form">'
+    +'<label for="custom-name">想吃的菜</label>'
+    +'<input id="custom-name" type="text" maxlength="30" placeholder="例如：酸菜魚、壽司、麻辣燙" value="'+esc(customDraftName)+'" autocomplete="off">'
+    +'<label for="custom-note">口味 / 做法（可不填）</label>'
+    +'<input id="custom-note" type="text" maxlength="60" placeholder="例如：少辣、不要香菜、要湯的" value="'+esc(customDraftNote)+'" autocomplete="off">'
+    +'<button type="button" class="custom-add" data-custom-add="1">'+(editing?"保存修改":"寫進訂單 ＋")+'</button>'
+    +(editing?'<button type="button" class="custom-cancel" data-custom-cancel="1">取消修改</button>':"")
+    +'</div><div class="custom-list">'+list+'</div></div>'
+    +footHtml(idx);
+}
 function orderText(){
   var items=cartItems();
-  if(!items.length)return"還沒選菜，先去菜單裡挑幾道吧。";
+  if(!hasOrder())return"還沒選菜，先去菜單裡挑幾道吧。";
   var lines=["【江记 · 点菜订单】"];
   items.forEach(function(d,i){lines.push((i+1)+". "+d.name+" ×"+cart[d.name])});
+  customDishes.forEach(function(c,i){
+    lines.push((items.length+i+1)+". 【自选】"+c.name+" ×"+c.qty+(c.note?"（"+c.note+"）":""));
+  });
   if(whenSel)lines.push("什么时候吃："+whenSel);
   var tags=Object.keys(noteTags).filter(function(t){return noteTags[t]});
   var all=tags.concat(orderNote.trim()?[orderNote.trim()]:[]);
@@ -542,14 +640,20 @@ function orderText(){
 }
 function orderHtml(idx){
   var items=cartItems(), body="";
-  if(!items.length){
-    body='<div class="empty"><span class="serif">購物車還是空的</span>翻回菜單挑幾道喜歡的，再回來這一頁送出訂單。<br>'
-      +'<button type="button" class="page-nav" data-goto-type="daily" style="margin-top:18px">去看今日推薦 ›</button></div>';
+  if(!hasOrder()){
+    body='<div class="empty"><span class="serif">購物車還是空的</span>翻回菜單挑幾道喜歡的，或到自選頁寫下想吃的菜。<br>'
+      +'<button type="button" class="page-nav" data-goto-type="daily" style="margin:18px 6px 0">去看今日推薦 ›</button>'
+      +'<button type="button" class="page-nav" data-goto-type="custom" style="margin:18px 6px 0">自選菜品 ›</button></div>';
   }else{
     body=items.map(function(d){
       return '<div class="order-line"><img src="'+d.img+'" alt="'+esc(d.name)+'">'
         +'<div class="name">'+esc(d.name)+'<small>'+CAT_TW[d.cat]+' · '+timeTw(d.time)+' · '+spiceTxt(d.spice)+' · 招待</small></div>'
         +'<div data-qty="'+esc(d.name)+'">'+qtyHtml(d.name)+'</div></div>';
+    }).join("")
+    +customDishes.map(function(c){
+      return '<div class="order-line"><div class="order-custom-badge" aria-hidden="true">自選</div>'
+        +'<div class="name">'+esc(c.name)+'<small>自選菜 · 菜單外'+(c.note?' · '+esc(c.note):'')+'</small></div>'
+        +'<div>'+customQtyHtml(c)+'</div></div>';
     }).join("")
     +'<div class="order-sec">什麼時候吃</div><div class="chip-row">'
     +WHEN.map(function(w){return '<button type="button" class="'+(w===whenSel?"on":"")+'" data-when="'+w+'">'+w+'</button>'}).join("")+'</div>'
@@ -564,7 +668,7 @@ function orderHtml(idx){
     +'<button type="button" class="big-btn ghost" data-action="copy">複製訂單</button>'
     +'<button type="button" class="clear-btn" data-action="clear">清空重選</button></div>';
   }
-  return headHtml("訂單頁",items.length?("已選 "+cartTotal()+" 道 · 確認後送給江大廚"):"選好的菜都在這一頁",idx)
+  return headHtml("訂單頁",hasOrder()?("已選 "+cartTotal()+" 道 · 確認後送給江大廚"):"選好的菜都在這一頁",idx)
     +'<div class="page-scroll">'+body+'</div>'+footHtml(idx);
 }
 function backHtml(idx){
@@ -582,12 +686,13 @@ function leafHtml(leaf,idx){
   if(leaf.type==="daily")return dailyHtml(idx);
   if(leaf.type==="search")return searchHtml(idx);
   if(leaf.type==="dish")return dishPageHtml(leaf,idx);
+  if(leaf.type==="custom")return customHtml(idx);
   if(leaf.type==="order")return orderHtml(idx);
   return backHtml(idx);
 }
 function renderCurrent(dir){
   var leaf=leaves[current];
-  var cls="page"+(leaf.type==="cover"?" is-cover":leaf.type==="back"?" is-back":"")
+  var cls="page"+(leaf.type==="cover"?" is-cover":leaf.type==="back"?" is-back":leaf.type==="daily"?" is-daily":"")
     +(dir>0?" enter-next":dir<0?" enter-prev":"");
   $("book").innerHTML='<section class="'+cls+'" aria-label="'+leafLabel(leaf)+'">'+leafHtml(leaf,current)+'</section>';
   var input=$("search-input");
@@ -596,6 +701,14 @@ function renderCurrent(dir){
       keyword=input.value;
       $("search-box").classList.toggle("has-kw",!!keyword);
       $("search-body").innerHTML=searchBodyHtml();
+    });
+  }
+  var cName=$("custom-name"),cNote=$("custom-note");
+  if(cName&&cNote){
+    cName.addEventListener("input",function(){customDraftName=cName.value});
+    cNote.addEventListener("input",function(){customDraftNote=cNote.value});
+    [cName,cNote].forEach(function(inp){
+      inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveCustom()}});
     });
   }
   var note=$("order-note");
@@ -615,9 +728,39 @@ function goToCat(cat){
   for(var i=0;i<leaves.length;i++)if(leaves[i].type==="dish"&&leaves[i].cat===cat){goTo(i);return}
 }
 
+/* ---------- custom dish actions ---------- */
+function saveCustom(){
+  var name=customDraftName.trim(),note=customDraftNote.trim();
+  if(!name){toast("先寫下想吃的菜名吧");
+    var inp=$("custom-name");if(inp)inp.focus();return}
+  if(editingCustomId!==null){
+    var cur=customDishes.filter(function(c){return c.id===editingCustomId})[0];
+    if(cur){cur.name=name;cur.note=note}
+    editingCustomId=null;toast("已修改："+name);
+  }else{
+    var dup=customDishes.filter(function(c){return c.name===name})[0];
+    if(dup){dup.qty+=1;if(note)dup.note=note;toast(name+" 已在訂單裡，再加一份")}
+    else{customDishes.push({id:++customSeq,name:name,note:note,qty:1});
+      toast("自選菜已寫進訂單："+name)}
+    var fab=$("open-checkout");fab.classList.remove("bounce");void fab.offsetWidth;fab.classList.add("bounce");
+  }
+  customDraftName="";customDraftNote="";
+  renderBadge();renderCurrent(0);
+  var next=$("custom-name");if(next)next.focus();
+}
+function changeCustomQty(id,delta){
+  var c=customDishes.filter(function(x){return x.id===id})[0];if(!c)return;
+  c.qty+=delta;
+  if(c.qty<=0){customDishes=customDishes.filter(function(x){return x.id!==id});
+    if(editingCustomId===id){editingCustomId=null;customDraftName="";customDraftNote=""}
+    toast(c.name+" 已移出訂單")}
+  renderBadge();
+  if(leaves[current]&&(leaves[current].type==="order"||leaves[current].type==="custom"))renderCurrent(0);
+}
+
 /* ---------- order actions ---------- */
 function sendOrder(){
-  if(sending||!cartItems().length)return;
+  if(sending||!hasOrder())return;
   if(orderText()===lastSentSig&&lastSentSig){toast("這單已經發給江大廚啦");return}
   sending=true;renderCurrent(0);
   fetch("https://api.web3forms.com/submit",{method:"POST",
@@ -634,7 +777,7 @@ function sendOrder(){
   .then(function(){sending=false;if(leaves[current].type==="order")renderCurrent(0)});
 }
 function copyOrder(){
-  if(!cartItems().length){toast("先選幾道菜吧");return}
+  if(!hasOrder()){toast("先選幾道菜吧");return}
   function done(){toast("訂單已複製，去微信貼上發給江大廚吧")}
   function fallback(){
     var ta=document.createElement("textarea");ta.value=orderText();
@@ -696,6 +839,25 @@ document.addEventListener("click",function(e){
   var el;
   if(el=hit("[data-add]")){changeQty(el.getAttribute("data-add"),1);return}
   if(el=hit("[data-dec]")){changeQty(el.getAttribute("data-dec"),-1);return}
+  if(el=hit("[data-custom-add]")){saveCustom();return}
+  if(el=hit("[data-custom-inc]")){changeCustomQty(parseInt(el.getAttribute("data-custom-inc"),10),1);return}
+  if(el=hit("[data-custom-dec]")){changeCustomQty(parseInt(el.getAttribute("data-custom-dec"),10),-1);return}
+  if(el=hit("[data-custom-edit]")){
+    var cid=parseInt(el.getAttribute("data-custom-edit"),10);
+    var cc=customDishes.filter(function(x){return x.id===cid})[0];
+    if(cc){editingCustomId=cid;customDraftName=cc.name;customDraftNote=cc.note;renderCurrent(0);
+      var ei=$("custom-name");if(ei){ei.focus();ei.select()}}
+    return}
+  if(el=hit("[data-custom-del]")){
+    var did=parseInt(el.getAttribute("data-custom-del"),10);
+    var dc=customDishes.filter(function(x){return x.id===did})[0];
+    customDishes=customDishes.filter(function(x){return x.id!==did});
+    if(editingCustomId===did){editingCustomId=null;customDraftName="";customDraftNote=""}
+    renderBadge();renderCurrent(0);
+    if(dc)toast(dc.name+" 已刪除");
+    return}
+  if(el=hit("[data-custom-cancel]")){editingCustomId=null;customDraftName="";customDraftNote="";
+    renderCurrent(0);return}
   if(el=hit("[data-add-daily]")){
     dailyPicks.forEach(function(d){cart[d.name]=(cart[d.name]||0)+1});
     renderBadge();renderCurrent(0);toast("今日推薦三道已加入訂單");return}
@@ -719,7 +881,7 @@ document.addEventListener("click",function(e){
     var a=el.getAttribute("data-action");
     if(a==="send")sendOrder();
     else if(a==="copy")copyOrder();
-    else if(a==="clear"){cart={};whenSel="";noteTags={};orderNote="";lastSentSig="";
+    else if(a==="clear"){cart={};customDishes=[];editingCustomId=null;customDraftName="";customDraftNote="";whenSel="";noteTags={};orderNote="";lastSentSig="";
       renderBadge();renderCurrent(0);toast("已清空，重新點吧")}
     return}
   if(el=hit("[data-close-detail]")){closeDetail();return}
