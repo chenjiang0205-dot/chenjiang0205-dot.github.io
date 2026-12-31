@@ -287,7 +287,7 @@ var curCat="全部", keyword="";
 var whenSel="", noteTags={};
 var WHEN=["今晚","明晚","周末","江大厨看着办"];
 var NOTE_TAGS=["少辣","多放辣","不要香菜","少油","清淡一点","多放葱","不要蒜","炖烂一点"];
-var ORDER_EMAIL="jiang-muse-2471@muse.ai"; /* 订单发送目标：奴才的邮箱 */
+var ORDER_KEY="23fe0811-82ce-482e-905a-08b5f8af5718"; /* 订单推送：Web3Forms，订单发到江大厨邮箱 */
 
 function $(id){return document.getElementById(id)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -435,21 +435,24 @@ function updateSendBtn(){
 function sendOrder(){
   if(sending||!cartItems().length) return;
   if(orderSig()===lastSentSig){toast("这单已经发给江大厨啦");return}
-  if(!ORDER_EMAIL){toast("发送功能待开通，请复制订单发微信给江大厨");return}
   sending=true; updateSendBtn();
-  fetch("https://formsubmit.co/ajax/"+ORDER_EMAIL,{
+  fetch("https://api.web3forms.com/submit",{
     method:"POST",
-    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    headers:{
+      "Content-Type":"application/json",
+      "Accept":"application/json"
+    },
     body:JSON.stringify({
-      _subject:"【江记】皇后娘娘新订单",
-      order:orderText(),
-      recipes:recipesText()
+      access_key:ORDER_KEY,
+      subject:"【江记】皇后娘娘新订单",
+      from_name:"江记点菜",
+      message:fullOrderText()
     })
   }).then(function(r){
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    return r.json().catch(function(){return {}});
-  }).then(function(data){
-    if(data&&String(data.success)==="false") throw new Error(data.message||"send failed");
+    return r.json().then(function(data){
+      if(!r.ok||!data.success) throw new Error("HTTP "+r.status);
+    });
+  }).then(function(){
     lastSentSig=orderSig();
     toast("订单已发给江大厨");
   }).catch(function(){
