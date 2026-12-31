@@ -53,8 +53,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .search svg{flex:none;color:var(--matcha)}
 .search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:15px;min-height:40px}
 .search input::placeholder{color:#c2b49b}
+.search input::-webkit-search-cancel-button{display:none}
 .search .s-btn{flex:none;background:var(--matcha);color:#fff;font-weight:800;font-size:14px;
   border-radius:999px;padding:8px 18px}
+.search .s-btn:active{background:var(--matcha-deep)}
+.search .s-clear{flex:none;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:var(--sub);
+  font-size:16px;line-height:1;display:none;align-items:center;justify-content:center}
+body.searching .search .s-clear{display:flex}
+/* 搜尋時收起頭圖與推薦，結果直接出現在搜尋框下方 */
+body.searching .hero,body.searching .daily,body.searching .merchant{display:none}
+body.searching .chips{margin-top:6px}
+.search-result{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;
+  background:var(--matcha-soft);border:1.5px dashed var(--matcha-line);border-radius:16px;padding:12px 16px}
+body.searching .search-result{display:flex}
+.search-result b{font-family:"Noto Serif TC",serif;font-size:16px;color:var(--matcha-deep)}
+.search-result span{font-size:13.5px;color:var(--sub)}
+.search-result button{margin-left:auto;flex:none;background:#fff;color:var(--coral-deep);font-weight:800;
+  font-size:13.5px;border:1.5px solid #ffb59f;border-radius:999px;padding:7px 16px;min-height:36px}
+.empty .suggest{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.empty .suggest button{background:var(--matcha-soft);color:var(--matcha-deep);font-weight:800;font-size:14px;
+  border-radius:999px;padding:8px 18px;min-height:40px}
 
 /* ---------- hero ---------- */
 .hero{padding-top:18px}
@@ -308,11 +326,12 @@ textarea.note:focus{border-color:var(--matcha-line)}
       </div>
       <span class="vip">皇后娘娘專享</span>
     </div>
-    <label class="search">
+    <div class="search" role="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="search" type="search" placeholder="想吃什麼？搜尋排骨、蝦仁、腐竹…" autocomplete="off">
-      <span class="s-btn">搜尋</span>
-    </label>
+      <input id="search" type="search" placeholder="想吃什麼？搜尋排骨、蝦仁、腐竹…" autocomplete="off" enterkeyhint="search" aria-label="搜尋菜品">
+      <button type="button" class="s-clear" id="search-clear" aria-label="清除搜尋">✕</button>
+      <button type="button" class="s-btn" id="search-btn">搜尋</button>
+    </div>
   </div>
 </header>
 
@@ -346,6 +365,7 @@ textarea.note:focus{border-color:var(--matcha-line)}
 </section>
 
 <div class="wrap">
+  <div class="search-result" id="search-result" role="status"></div>
   <nav class="chips" aria-label="菜品分类">
     <div class="chips-in" id="chips"></div>
   </nav>
@@ -552,16 +572,30 @@ function visibleCats(){
     return DISHES.some(function(d){return d.cat===c&&matchKw(d)});
   });
 }
+/* 頁面是繁體、菜名資料是簡體：搜尋前先把兩邊都轉成簡體，繁簡打哪種都搜得到 */
+var TRAD={"蝦":"虾","雞":"鸡","豬":"猪","湯":"汤","麵":"面","飯":"饭","紅":"红","燒":"烧","涼":"凉","鹽":"盐","蔥":"葱","黃":"黄","綠":"绿","蘭":"兰","乾":"干","絲":"丝","塊":"块","條":"条","顆":"颗","魚":"鱼","鮮":"鲜","魷":"鱿","醬":"酱","濃":"浓","鬱":"郁","膩":"腻","開":"开","澤":"泽","絕":"绝","鍋":"锅","氣":"气","熱":"热","鹹":"咸","軟":"软","爛":"烂","燉":"炖","滷":"卤","燜":"焖","燴":"烩","燙":"烫","醃":"腌","臘":"腊","腸":"肠","餃":"饺","餛":"馄","飩":"饨","餅":"饼","饅":"馒","頭":"头","糰":"团","圓":"圆","蘿":"萝","蔔":"卜","薑":"姜","宮":"宫","樂":"乐","揚":"扬","蠔":"蚝","麥":"麦","帶":"带","國":"国","撲":"扑","潤":"润","裏":"里","裡":"里","過":"过","癮":"瘾","營":"营","豐":"丰","嚼":"嚼","見":"见","卻":"却","脫":"脱","東":"东","鐘":"钟","飄":"飘","檔":"档","擔":"担","當":"当","滿":"满","殼":"壳","鬆":"松","彈":"弹","簡":"简","單":"单","鴨":"鸭","鵝":"鹅","蟹":"蟹","貝":"贝","葉":"叶","莖":"茎","薯":"薯","羹":"羹","麼":"么","這":"这","個":"个","們":"们","還":"还","點":"点","選":"选","類":"类","製":"制","兩":"两","現":"现","專":"专","屬":"属","葷":"荤","素":"素","製":"制","燴":"烩","爐":"炉","窩":"窝","盅":"盅","煲":"煲","蒸":"蒸","煮":"煮","炒":"炒","炸":"炸","煎":"煎","烤":"烤","拌":"拌","涮":"涮","燻":"熏","粽":"粽","糕":"糕","餡":"馅","漿":"浆","醋":"醋","辣":"辣","麻":"麻","酸":"酸","甜":"甜","苦":"苦","香":"香","臭":"臭","脆":"脆","嫩":"嫩","滑":"滑","爽":"爽","清":"清","淡":"淡","濃":"浓","醇":"醇","鮮":"鲜","美":"美","味":"味","滋":"滋","養":"养","補":"补","健":"健","康":"康","營":"营","衛":"卫","生":"生","材":"材","料":"料","新":"新","鮮":"鲜","活":"活","凍":"冻","冷":"冷","藏":"藏","乾":"干","貨":"货","罐":"罐","頭":"头","包":"包","裝":"装","袋":"袋","盒":"盒","瓶":"瓶","罐":"罐","桶":"桶","箱":"箱"};
+TRAD["馬"]="马";TRAD["鈴"]="铃";TRAD["麗"]="丽";TRAD["椰"]="椰";TRAD["陸"]="陆";
+var ALIAS=[["西红柿","番茄"],["马铃薯","土豆"],["洋芋","土豆"],["红薯","地瓜"],["番薯","地瓜"],["菜花","花菜"],["花椰菜","花菜"],["高丽菜","包菜"],["鸡蛋","蛋"],["鸡肉","鸡"],["猪肉","猪"],["牛肉","牛"]];
+function norm(s){
+  var out="";
+  s=String(s||"").toLowerCase();
+  for(var i=0;i<s.length;i++) out+=TRAD[s[i]]||s[i];
+  ALIAS.forEach(function(p){out=out.split(p[0]).join(p[1])});
+  return out;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function matchKw(d){
   if(!keyword) return true;
-  var hay=d.name+" "+d.desc+" "+d.cat+(["猪肉","牛肉","鸡肉","海鲜"].indexOf(d.cat)>-1?" 荤菜":"");
-  return hay.indexOf(keyword)>-1;
+  var hay=norm(d.name+" "+d.desc+" "+d.cat+" "+(CAT_TW[d.cat]||"")
+    +(["猪肉","牛肉","鸡肉","海鲜"].indexOf(d.cat)>-1?" 荤菜":""));
+  return norm(keyword).split(/\s+/).filter(Boolean).every(function(t){return hay.indexOf(t)>-1});
 }
 function renderChips(){
   var cats=visibleCats();
   if(cats.indexOf(curCat)===-1&&cats.length) curCat=cats[0];
   $("chips").innerHTML=cats.map(function(c){
-    var n=DISHES.filter(function(d){return d.cat===c}).length;
+    var n=DISHES.filter(function(d){return d.cat===c&&matchKw(d)}).length;
     var picked=0;
     DISHES.forEach(function(d){if(d.cat===c&&cart[d.name]) picked+=cart[d.name]});
     return '<button class="chip'+(c===curCat?" on":"")+'" data-cat="'+c+'">'+CAT_TW[c]
@@ -572,8 +606,21 @@ function renderChips(){
 }
 function renderMenu(){
   var cats=visibleCats();
+  document.body.classList.toggle("searching",!!keyword);
+  if(keyword){
+    var found=DISHES.filter(matchKw).length;
+    $("search-result").innerHTML='<b>搜尋「'+esc(keyword)+'」</b><span>'
+      +(found?("找到 "+found+" 道菜"):"沒有找到符合的菜")+'</span>'
+      +'<button type="button" data-clear-search="1">清除搜尋，看全部菜單</button>';
+  }else{
+    $("search-result").innerHTML="";
+  }
   if(!cats.length){
-    $("menu").innerHTML='<div class="empty"><span class="hand">哎呀，找不到這道菜</span>換個關鍵詞試試，比如「排骨」「牛肉」「腐竹」</div>';
+    $("menu").innerHTML='<div class="empty"><span class="hand">哎呀，找不到這道菜</span>換個關鍵詞試試，繁體簡體都可以'
+      +'<div class="suggest"><button type="button" data-search="排骨">排骨</button>'
+      +'<button type="button" data-search="蝦仁">蝦仁</button>'
+      +'<button type="button" data-search="腐竹">腐竹</button>'
+      +'<button type="button" data-search="牛肉">牛肉</button></div></div>';
     renderChips();
     return;
   }
@@ -745,8 +792,10 @@ function copyOrder(){
 
 /* events */
 document.addEventListener("click",function(e){
-  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-when],[data-tag]");
+  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-when],[data-tag],[data-search],[data-clear-search]");
   if(!t) return;
+  if(t.dataset.search){applySearch(t.dataset.search,true);return}
+  if(t.dataset.clearSearch){applySearch("",true);return}
   if(t.dataset.add) changeQty(t.dataset.add,1);
   else if(t.dataset.dec) changeQty(t.dataset.dec,-1);
   else if(t.dataset.detail) openDetail(t.dataset.detail);
@@ -758,9 +807,34 @@ document.addEventListener("click",function(e){
   else if(t.dataset.when){whenSel=whenSel===t.dataset.when?"":t.dataset.when;renderCheckout()}
   else if(t.dataset.tag){noteTags[t.dataset.tag]=!noteTags[t.dataset.tag];renderCheckout()}
 });
-$("search").addEventListener("input",function(e){
-  keyword=e.target.value.trim(); renderMenu();
+/* 搜尋：打字即時篩選，結果直接出現在搜尋框下方；按「搜尋」或 Enter 跳到結果 */
+function applySearch(value,jump){
+  var wasSearching=!!keyword;
+  keyword=String(value||"").trim();
+  if($("search").value!==keyword) $("search").value=keyword;
+  renderMenu();
+  if(jump||(!wasSearching&&keyword)){
+    window.scrollTo({top:0,behavior:jump?"smooth":"auto"});
+  }
+}
+var composing=false;
+$("search").addEventListener("compositionstart",function(){composing=true});
+$("search").addEventListener("compositionend",function(e){
+  composing=false; applySearch(e.target.value,false);
 });
+$("search").addEventListener("input",function(e){
+  if(composing) return; /* 注音/拼音選字中先不篩，選好字再搜 */
+  applySearch(e.target.value,false);
+});
+$("search").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();applySearch(e.target.value,true);e.target.blur()}
+});
+$("search-btn").onclick=function(){
+  applySearch($("search").value,true);
+  $("search").blur();
+  if(!keyword) toast("先輸入想吃的菜，比如「蝦仁」");
+};
+$("search-clear").onclick=function(){applySearch("",true)};
 $("open-checkout").onclick=function(){
   if(!cartTotal()){toast("先選幾道菜吧");return}
   renderCheckout(); openSheet("checkout-sheet");
