@@ -659,7 +659,7 @@ body.searching .menu-intro{display:none}
   background:linear-gradient(180deg,transparent,rgba(232,207,150,.95) 18%,#c9a45c 50%,rgba(232,207,150,.95) 82%,transparent);
   box-shadow:0 0 14px rgba(201,164,92,.8);transform-origin:center}
 .book.flipping .fold-line{opacity:1}
-.corner-hint{position:absolute;bottom:0;width:58px;height:58px;z-index:8;pointer-events:none;opacity:0;
+.corner-hint{position:absolute;bottom:0;width:40px;height:40px;z-index:8;pointer-events:none;opacity:0;
   transition:opacity .4s ease}
 .corner-hint.next{right:0;background:linear-gradient(315deg,transparent 49%,rgba(201,164,92,.55) 50%,#fff8e6 56%,#e9dcc0 100%);
   filter:drop-shadow(-5px -5px 7px rgba(42,37,29,.28));animation:cornerPeel 2.8s ease-in-out infinite}
@@ -930,7 +930,9 @@ body::before{display:none}
   -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin}
 .order-leaf .order-card{margin-top:2px}
 .order-leaf .sec{margin-top:12px}
-.order-actions{flex:none;display:flex;flex-direction:column;gap:9px;padding-top:14px}
+.order-actions{flex:none;display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.order-actions .big-btn{min-height:52px}
+.order-actions .ghost-btn{min-height:46px;white-space:nowrap;font-size:13.5px;padding:0 8px}
 .order-actions .foot-row{display:flex;gap:9px}
 .order-empty{text-align:center;padding:26px 16px;color:var(--sub);line-height:2}
 .order-empty .hand{font-size:22px;font-weight:900;letter-spacing:.2em;color:var(--ink);display:block}
@@ -997,6 +999,139 @@ body::before{display:none}
   .page-title p{font-size:11.5px;letter-spacing:.06em}
   .page-head .head-actions{gap:8px}
   .page-head .head-actions .add-daily{white-space:nowrap;padding:10px 12px 10px 16px}
+}
+
+/* ---------- v22: 3 big dishes per page, fullscreen, easy-tap add ---------- */
+.stage{padding:10px 14px 8px}
+.app-top{padding-top:8px;padding-bottom:8px}
+.bottom-bar{padding-top:8px;padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.page-face{padding:22px 30px 18px 42px}
+.page-title h2{font-size:28px}
+.page-line{margin:12px 0 14px}
+/* category quick-jump strip on every dish page */
+.cat-strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:14px;flex:none}
+.cat-strip button{position:relative;min-height:44px;padding:8px 2px;border:1px solid var(--gold-soft);
+  background:rgba(255,253,247,.82);font-family:"Noto Serif SC",serif;font-size:15.5px;font-weight:900;
+  letter-spacing:.14em;color:#7d6130;transition:all .16s ease}
+.cat-strip button:hover{border-color:var(--gold)}
+.cat-strip button:active{transform:scale(.95)}
+.cat-strip button.on{background:var(--ink);color:#e8cf96;border-color:var(--gold)}
+.cat-strip .cat-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
+  padding:0 5px;margin-left:5px;border-radius:999px;background:var(--seal);color:#fff;
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;font-weight:900;letter-spacing:0;vertical-align:2px}
+/* dish grid: exactly the dishes on this leaf, stretched to fill the page */
+.book .dish-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:16px}
+.book .dish-grid.count-2{grid-template-columns:repeat(2,minmax(0,460px));justify-content:center}
+.book .dish-grid.count-1{grid-template-columns:minmax(0,620px);justify-content:center}
+.book .dish .info{padding:16px 18px 18px}
+.book .dish h3{font-size:25px;letter-spacing:.05em;margin-bottom:5px}
+.book .dish .desc{font-size:14px;line-height:1.65;-webkit-line-clamp:2}
+.book .dish .tags{margin-top:10px}
+.book .dish .tag{font-size:12.5px;padding:3.5px 10px}
+.book .dish .buy-row{gap:12px;padding-top:14px;margin-top:14px}
+.book .dish .buy-row>div{flex:1;min-width:0}
+.book .dish .free{font-size:17px}
+/* big, easy-tap add / qty controls everywhere they appear */
+.add-btn{width:100%;min-height:54px;padding:12px 16px;font-size:17.5px;letter-spacing:.22em;
+  background:var(--ink);color:#e8cf96;border:1px solid var(--gold)}
+.add-btn:active{background:linear-gradient(180deg,#c9a45c,#a9853f);color:#171410}
+.qty{width:100%;justify-content:space-between;gap:8px}
+.qty button{width:54px;height:54px;font-size:24px}
+.qty .n{font-size:20px;min-width:26px}
+.order-line .qty{width:auto;justify-content:flex-end}
+.order-line .qty button{width:44px;height:44px;font-size:20px}
+.order-line>div:last-child{flex:none}
+.foot-inline{flex-wrap:wrap}
+#detail-qty{flex:1 1 170px;min-width:0}
+.foot-inline .big-btn{flex:2 1 210px;min-height:56px}
+/* daily leaf: same big-card treatment */
+.daily-leaf .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:16px}
+.daily-leaf .daily-item h3{font-size:23px}
+.daily-leaf .daily-item .d-meta{font-size:13px}
+.daily-leaf .d-row{gap:12px}
+.daily-leaf .d-row>div{flex:1;min-width:0}
+.page-head .head-actions .add-daily{min-height:50px}
+/* contents leaf must shrink to fit short screens instead of clipping categories */
+.search-leaf .leaf-body{gap:12px;min-height:0}
+.toc-grid{grid-template-rows:repeat(4,minmax(0,1fr));min-height:0}
+.toc-item{min-height:0;padding:10px 8px}
+.all-dishes{flex:none;min-height:50px;padding:12px 18px;background:var(--ink);color:#e8cf96;
+  border:1px solid var(--gold);font-family:"Noto Serif SC",serif;font-size:16.5px;font-weight:900;letter-spacing:.24em}
+.all-dishes:active{transform:scale(.98);background:linear-gradient(180deg,#c9a45c,#a9853f);color:#171410}
+.hot-row button{min-height:40px}
+.cover-title{letter-spacing:.24em;line-height:1.3;padding:2px 0}
+@media (max-width:720px){
+  .stage{padding:7px 6px 5px}
+  .book-wrap{padding:0 1px 4px}
+  .page-face{padding:18px 16px 14px 27px}
+  .page-title h2{font-size:23px;letter-spacing:.2em}
+  .page-title p{font-size:12px}
+  .page-seal{width:44px;height:44px}
+  .page-line{margin:10px 0 11px}
+  .cat-strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:11px}
+  .cat-strip button{min-height:40px;font-size:14.5px;letter-spacing:.08em;padding:7px 1px}
+  .book .dish-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:11px}
+  .book .dish-grid.count-2{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+  .book .dish-grid.count-1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .book .dish{flex-direction:row}
+  .book .dish .thumb{flex:0 0 39%;min-height:0}
+  .book .dish .info{flex:1;min-width:0;padding:12px 13px 12px}
+  .book .dish h3{font-size:21.5px;margin-bottom:3px}
+  .book .dish .desc{font-size:13px;line-height:1.55;-webkit-line-clamp:2}
+  .book .dish .buy-row{gap:9px;padding-top:10px;margin-top:auto}
+  .book .dish .free{font-size:14.5px;letter-spacing:.14em}
+  .add-btn{min-height:52px;font-size:16.5px;padding:11px 8px;letter-spacing:.16em}
+  .qty button{width:52px;height:52px}
+  .daily-leaf .daily-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:11px}
+  .daily-leaf .daily-item{flex-direction:row;padding:9px;gap:11px}
+  .daily-leaf .daily-item .d-photo{flex:0 0 39%;height:auto}
+  .daily-leaf .daily-item h3{font-size:20.5px}
+  .search-leaf .leaf-body{gap:10px}
+  .toc-grid{gap:8px}
+  .toc-item{padding:8px 6px}
+  .all-dishes{min-height:48px;font-size:15.5px}
+  .hot-row{gap:7px}
+  .hot-row button{min-height:38px;padding:6px 13px}
+  .search-hint{font-size:12.5px;line-height:1.55}
+}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.app-top,.stage,.bottom-bar{width:100%;min-width:0}
+.book-wrap{width:100%}
+img{max-width:100%}
+.cover-note{max-width:100%}
+.bottom-bar .pager-mid{min-width:0}
+/* short screens (in-app chrome, landscape): compress chrome, never clip controls */
+@media (max-height:720px){
+  .search-hint{display:none}
+  .page-seal{width:40px;height:40px}
+  .cat-strip button{min-height:36px}
+  .toc-item .toc-name{font-size:16px}
+}
+@media (max-height:560px){
+  .app-top .stamp{display:none}
+  .page-title p{display:none}
+  .page-line{margin:8px 0 9px}
+  .cat-strip{grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:9px}
+  .cat-strip button{min-height:34px;font-size:13px}
+  .book .dish-grid,.book .dish-grid.count-2,.book .dish-grid.count-1{
+    grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px}
+  .book .dish-grid.count-2{grid-template-columns:repeat(2,minmax(0,460px))}
+  .book .dish-grid.count-1{grid-template-columns:minmax(0,620px)}
+  .book .dish{flex-direction:column}
+  .book .dish .thumb{flex:1;min-height:0}
+  .book .dish .info{padding:9px 12px 10px}
+  .book .dish h3{font-size:18.5px}
+  .book .dish .desc,.book .dish .tags{display:none}
+  .book .dish .buy-row{padding-top:8px;margin-top:8px}
+  .add-btn{min-height:46px;font-size:15.5px}
+  .qty button{width:46px;height:46px}
+  .daily-leaf .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:10px}
+  .daily-leaf .daily-item{flex-direction:column}
+  .daily-leaf .daily-item .d-photo{flex:1;min-height:0}
+  .hot-row{display:none}
+  .toc-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+  .all-dishes{min-height:42px}
+  .book-search{min-height:44px}
 }
 </style>
 </head>
@@ -1315,10 +1450,10 @@ function visibleCats(){
 /* ---------- cart ---------- */
 function qtyHtml(name){
   var q=cart[name]||0;
-  if(!q) return '<button class="add-btn" data-add="'+name+'" aria-label="加入'+name+'">加入 ＋</button>';
-  return '<div class="qty"><button class="minus" data-dec="'+name+'" aria-label="减少">−</button>'
-       + '<span class="n">'+q+'</span>'
-       + '<button class="plus" data-add="'+name+'" aria-label="增加">+</button></div>';
+  if(!q) return '<button type="button" class="add-btn" data-add="'+name+'" aria-label="加入'+name+'">加入 ＋</button>';
+  return '<div class="qty"><button type="button" class="minus" data-dec="'+name+'" aria-label="减少'+name+'">−</button>'
+       + '<span class="n" aria-label="已選'+q+'份">'+q+'</span>'
+       + '<button type="button" class="plus" data-add="'+name+'" aria-label="增加'+name+'">+</button></div>';
 }
 function cartItems(){return DISHES.filter(function(d){return cart[d.name]})}
 function cartTotal(){var t=0;cartItems().forEach(function(d){t+=cart[d.name]});return t}
@@ -1346,6 +1481,10 @@ function refreshQty(name){
   var dq=$("detail-qty"); if(dq&&dq.dataset.name===name) dq.innerHTML=qtyHtml(name);
   renderCartBar();
   var leaf=leaves[currentLeaf];
+  if(leaf&&leaf.type==="dish"&&!flipState){
+    var strip=$("book-front").querySelector(".cat-strip");
+    if(strip) strip.outerHTML=catStripHtml(leaf.cat);
+  }
   if(leaf&&leaf.type==="order"&&!flipState) rerenderOrderLeaf();
 }
 function changeQty(name,delta,sourceEl,delay,silent){
@@ -1376,7 +1515,7 @@ function computeDaily(){
 }
 
 /* ---------- leaves: the whole site, page by page ---------- */
-function pageSize(){return window.innerWidth<=720?4:6}
+function pageSize(){return 3} /* 每頁三道大圖，手機豎排、桌面橫排 */
 function buildPages(){
   var pages=[],PAGE_SIZE=pageSize();
   visibleCats().forEach(function(c){
@@ -1438,7 +1577,7 @@ function coverHtml(){
     +'<div class="cover-plaque"><div class="cover-title">江記御膳</div>'
     +'<span class="cover-seal" aria-hidden="true">御<br>膳</span></div>'
     +'<div><div class="cover-sub">皇后娘娘專享</div>'
-    +'<div class="cover-note">共 '+DISHES.length+' 道家常菜 · 全冊共 '+leaves.length+' 頁 · 現點現做<br>左右拖拽或滑動，一頁一頁翻完整本冊</div>'
+    +'<div class="cover-note">共 '+DISHES.length+' 道家常菜 · 每頁三道大圖 · 全冊共 '+leaves.length+' 頁<br>左右滑動翻頁，或點目錄直達分類</div>'
     +'<div class="cover-actions" style="margin-top:22px">'
     +'<button type="button" class="cover-open" data-goto-page="1">啟封御膳 ›</button>'
     +'<button type="button" class="back-ghost" data-goto-type="search">目錄 · 搜尋</button>'
@@ -1457,8 +1596,7 @@ function dailyHtml(leafIdx){
   }).join("");
   return pageHeadHtml("今日推薦","恭請皇后娘娘用膳 · "+dailyDateStr,leafIdx,
       '<button type="button" class="add-daily" data-add-daily="1">一鍵加入三道</button>')
-    +'<div class="leaf-body"><div class="daily-grid">'+cards+'</div></div>'
-    +pageFootHtml(leafIdx,"‹ 封面","目錄 · 搜尋 ›");
+    +'<div class="leaf-body"><div class="daily-grid">'+cards+'</div></div>';
 }
 function searchHtml(leafIdx){
   var found=keyword?DISHES.filter(matchKw).length:0;
@@ -1478,7 +1616,6 @@ function searchHtml(leafIdx){
   var hot=["排骨","蝦仁","腐竹","牛肉","三杯雞","湯"].map(function(k){
     return '<button type="button" data-search="'+k+'">'+k+'</button>';
   }).join("");
-  var nextLabel=menuPages.length?("下一頁 · "+CAT_TW[menuPages[0].cat]+" ›"):"訂單頁 ›";
   return pageHeadHtml("目錄 · 搜尋","共 "+DISHES.length+" 道菜 · 封面之後，整冊都在這裡",leafIdx)
     +'<div class="leaf-body">'
     +'<div class="book-search" role="search">'
@@ -1489,10 +1626,10 @@ function searchHtml(leafIdx){
     +'</div>'
     +'<div class="search-hint" data-search-hint>'+hint+'</div>'
     +'<div class="hot-row"><span class="hot-label">熱門</span>'+hot+'</div>'
-    +'<div class="toc-title">御膳目錄</div>'
+    +'<button type="button" class="all-dishes" data-all="1">全部菜品 · '+DISHES.length+' 道 ›</button>'
+    +'<div class="toc-title">御膳目錄 · 點分類直達</div>'
     +'<div class="toc-grid">'+toc+'</div>'
-    +'</div>'
-    +pageFootHtml(leafIdx,"‹ 今日推薦",nextLabel);
+    +'</div>';
 }
 function dishHtml(d,i,isSignature){
   return '<article class="dish" style="--i:'+i+'">'
@@ -1506,22 +1643,25 @@ function dishHtml(d,i,isSignature){
     +'<div data-qty="'+d.name+'">'+qtyHtml(d.name)+'</div></div>'
     +'</div></article>';
 }
+function catStripHtml(activeCat){
+  return '<nav class="cat-strip" aria-label="分類快速跳轉">'+CATS.slice(1).map(function(c){
+    var picked=0;
+    DISHES.forEach(function(d){if(d.cat===c&&cart[d.name]) picked+=cart[d.name]});
+    return '<button type="button" class="'+(c===activeCat?"on":"")+'" data-cat="'+c+'"'
+      +' aria-label="翻到'+CAT_TW[c]+'類"'+(c===activeCat?' aria-current="true"':"")+'>'
+      +CAT_TW[c]+(picked?'<span class="cat-badge">'+picked+'</span>':"")+'</button>';
+  }).join("")+'</nav>';
+}
 function dishPageHtml(leaf,leafIdx){
   var pg=menuPages[leaf.page];
-  var nextLeaf=leaves[leafIdx+1];
-  var nextLabel=!nextLeaf?"下一頁 ›"
-    :nextLeaf.type==="dish"?("下一頁 · "+CAT_TW[nextLeaf.cat]+" ›")
-    :nextLeaf.type==="order"?"訂單頁 ›":"封底 ›";
-  var prevLeaf=leaves[leafIdx-1];
-  var prevLabel=!prevLeaf?"‹ 上一頁"
-    :prevLeaf.type==="search"?"‹ 目錄 · 搜尋":"‹ 上一頁";
   return pageHeadHtml(CAT_TW[pg.cat],
       (keyword?("搜尋「"+esc(keyword)+"」 · "):"")+"共 "+pg.catTotal+" 道"
-      +(pg.catPages>1?(" · 本類第 "+pg.catPage+" / "+pg.catPages+" 頁"):""),leafIdx)
-    +'<div class="dish-grid">'
+      +(pg.catPages>1?(" · 本類第 "+pg.catPage+" / "+pg.catPages+" 頁"):"")
+      +" · 點菜名看大圖",leafIdx)
+    +catStripHtml(pg.cat)
+    +'<div class="dish-grid count-'+pg.items.length+'">'
     +pg.items.map(function(d,i){return dishHtml(d,i,pg.catPage===1&&i===0&&!keyword)}).join("")
-    +'</div>'
-    +pageFootHtml(leafIdx,prevLabel,nextLabel);
+    +'</div>';
 }
 function sendBtnState(){
   var has=cartItems().length>0;
@@ -1534,7 +1674,7 @@ function orderHtml(leafIdx){
   var items=cartItems();
   var lines=items.length?items.map(function(d){
     return '<div class="order-line"><img src="'+imgSrc(d)+'" alt="'+d.name+'">'
-      +'<div class="name">'+d.name+'<small>'+CAT_TW[d.cat]+' · ⏱ '+d.time+' · 兩人份</small></div>'
+      +'<div class="name">'+d.name+'<small>'+CAT_TW[d.cat]+' · ⏱ '+d.time+'</small></div>'
       +'<span class="o-price">招待</span>'
       +'<div data-qty="'+d.name+'">'+qtyHtml(d.name)+'</div></div>';
   }).join("")
@@ -1545,7 +1685,7 @@ function orderHtml(leafIdx){
   var tags=NOTE_TAGS.map(function(t){
     return '<button type="button" class="'+(noteTags[t]?"on":"")+'" data-tag="'+t+'">'+t+'</button>'}).join("");
   var st=sendBtnState();
-  return pageHeadHtml("確認訂單","江記御膳 · 核對菜品、填好備註，送出後訂單自動發給江大廚",leafIdx)
+  return pageHeadHtml("確認訂單","核對菜品、填好備註，送出後自動發給江大廚",leafIdx)
     +'<div class="leaf-body"><div class="order-scroll" data-order-scroll>'
     +'<div class="order-card">'+lines
     +'<div class="total-row"><span>合計（皇后娘娘專享）</span><b>招待 ¥0</b></div></div>'
@@ -1561,8 +1701,7 @@ function orderHtml(leafIdx){
     +'<div class="foot-row">'
     +'<button type="button" class="ghost-btn" data-action="clear">清空購物車</button>'
     +'<button type="button" class="ghost-btn" data-action="copy"'+(items.length?"":" disabled")+'>複製訂單發微信（備用）</button>'
-    +'</div></div></div>'
-    +pageFootHtml(leafIdx,"‹ 上一頁","封底 ›");
+    +'</div></div></div>';
 }
 function backHtml(){
   return '<div class="cover-cloud" aria-hidden="true"></div><div class="cover-dust" aria-hidden="true"></div>'
@@ -1734,7 +1873,7 @@ function goToPage(i){
   var dir=i>currentLeaf?1:-1;
   var dramatic=(currentLeaf===0||i===leaves.length-1||i===0);
   if(setupFlip(dir,i,dir>0?-30:30))
-    animateFlip(1,dramatic?820:660);
+    animateFlip(1,dramatic?680:500);
 }
 function flipPage(delta){goToPage(currentLeaf+delta)}
 function leafIndexOfType(type){
@@ -1773,6 +1912,15 @@ function clearSearch(){
   buildLeaves();
   currentLeaf=leafIndexOfType("search");
   renderCurrent();
+}
+function showAllDishes(){
+  keyword="";
+  buildLeaves();
+  if(!(leaves[currentLeaf]&&leaves[currentLeaf].type==="search")){
+    currentLeaf=leafIndexOfType("search");
+  }
+  renderCurrent();
+  goToPage(leafIndexOfType("dish"));
 }
 function jumpToCat(cat){
   keyword="";
@@ -1906,7 +2054,7 @@ function openDetail(name){
 /* ---------- events ---------- */
 document.addEventListener("click",function(e){
   if(Date.now()<suppressClickUntil||flipState) return;
-  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-when],[data-tag],[data-search],[data-clear-search],[data-do-search],[data-add-daily],[data-goto-page],[data-goto-type],[data-action]");
+  var t=e.target.closest("[data-add],[data-dec],[data-detail],[data-cat],[data-all],[data-when],[data-tag],[data-search],[data-clear-search],[data-do-search],[data-add-daily],[data-goto-page],[data-goto-type],[data-action]");
   if(!t) return;
   if(t.dataset.action){
     if(t.dataset.action==="send") sendOrder();
@@ -1914,6 +2062,7 @@ document.addEventListener("click",function(e){
     else if(t.dataset.action==="clear") clearCart();
     return;
   }
+  if(t.dataset.all){showAllDishes();return}
   if(t.dataset.gotoType){goToType(t.dataset.gotoType);return}
   if(t.dataset.gotoPage!==undefined&&t.dataset.gotoPage!==""){goToPage(parseInt(t.dataset.gotoPage,10));return}
   if(t.dataset.addDaily){
@@ -1999,7 +2148,8 @@ $("mask").onclick=closeSheets;
     if(e.pointerType==="mouse"&&e.button!==0) return;
     if(e.target.closest("input,textarea")) return;
     drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,
-      t0:Date.now(),lastX:e.clientX,lastT:Date.now(),vx:0,active:false,dir:0,target:null};
+      t0:Date.now(),lastX:e.clientX,lastT:Date.now(),vx:0,active:false,dir:0,target:null,
+      onControl:!!e.target.closest("button,[data-detail]")};
   });
   window.addEventListener("pointermove",function(e){
     if(!drag||e.pointerId!==drag.id) return;
@@ -2007,7 +2157,8 @@ $("mask").onclick=closeSheets;
     if(now>drag.lastT) drag.vx=(e.clientX-drag.lastX)/(now-drag.lastT);
     drag.lastX=e.clientX; drag.lastT=now; drag.x=e.clientX; drag.y=e.clientY;
     if(!drag.active){
-      if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*0.85) return;
+      var need=drag.onControl?34:22;
+      if(Math.abs(dx)<need||Math.abs(dx)<Math.abs(dy)*1.25) return;
       var dir=dx<0?1:-1,target=currentLeaf+dir;
       if(target<0||target>=leaves.length){drag=null;return}
       var r=book.getBoundingClientRect();
@@ -2026,7 +2177,7 @@ $("mask").onclick=closeSheets;
     var d=drag; drag=null;
     book.classList.remove("dragging");
     if(d.active&&flipState){
-      suppressClickUntil=Date.now()+350;
+      if(flipState.t>0.04) suppressClickUntil=Date.now()+350;
       var t=flipState.t;
       var fling=(d.dir>0&&d.vx<-0.45)||(d.dir<0&&d.vx>0.45);
       var complete=!cancelled&&(t>0.32||(fling&&t>0.10));
